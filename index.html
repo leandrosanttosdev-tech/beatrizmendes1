@@ -455,6 +455,12 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       <button class="bm-foot-link" onClick="{{ openPrivacy }}" style="background:none;border:none;padding:10px 0;color:#6B635A;font-size:13px;cursor:pointer;text-decoration:underline">Política de privacidade</button>
     </div>
   </div>
+  <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:0 28px">
+    <div style="border-top:1px solid rgba(31,27,23,.07);padding:14px 0 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:11.5px;color:#9A9086;letter-spacing:.02em">
+      <span>© {{ year }} Dra. Beatriz Mendes · Todos os direitos reservados</span>
+      <a href="https://www.instagram.com/leandooo_santtos/" target="_blank" rel="noopener" aria-label="Site desenvolvido por @leandooo_santtos (Instagram)" style="display:inline-block;padding:8px 0;color:#9A9086;transition:color .2s" style-hover="color:#8C6A43">Site por @leandooo_santtos</a>
+    </div>
+  </div>
 </footer>
 
 <sc-if value="{{ showFloat }}" hint-placeholder-val="{{ false }}">
@@ -618,7 +624,7 @@ class Component extends DCLogic {
       wazeDir: 'https://waze.com/ul?q=' + ea + '&navigate=yes',
       reviewsUrl: (this.props.googleReviewsUrl ?? '').trim() || 'https://www.google.com/search?q=' + encodeURIComponent('Dra. Beatriz Mendes dentista Aracaju avaliações'),
       instagramUrl: (this.props.instagram ?? '').trim(), instagramOn: !!(this.props.instagram ?? '').trim(),
-      showBanner, privacyOpen: s.privacy,
+      showBanner, privacyOpen: s.privacy, year: new Date().getFullYear(),
       openPrivacy: () => this.setState({ privacy: true }), closePrivacy: () => this.setState({ privacy: false }), stop: (e) => e.stopPropagation(),
       acceptCookies: () => this.setConsent('accepted'), rejectCookies: () => this.setConsent('rejected'), resetConsent: () => this.setConsent(null),
       waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
