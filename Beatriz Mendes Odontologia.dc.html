@@ -102,6 +102,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-case-soon-tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600}
 .bm-case-soon-title{font-family:'Cormorant',serif;font-size:clamp(28px,3.4vw,44px);line-height:1.1;color:#1F1B17}
 .bm-case-soon-sub{font-size:14px;color:#6B635A}
+.bm-case-hint:empty,.bm-case-hint:has(> .sc-interp:empty){display:none}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
 @media (max-width:999px){
@@ -309,7 +310,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   </div>
   </sc-if>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#6B635A">
-    <span>{{ caseHint }}</span>
+    <span class="bm-case-hint">{{ caseHint }}</span>
     <span>Resultados variam de acordo com cada paciente.</span>
   </div>
 </section>
