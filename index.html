@@ -66,12 +66,13 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
-/* Computador/notebook: foto à direita com o rosto inteiro, texto à esquerda sobre fundo escuro */
+/* Computador/notebook: foto em tela cheia, deslocada 12% para a direita para o rosto ficar livre;
+   o texto fica à esquerda sobre um degradê escuro que também esconde a borda da foto */
 @media (min-width:1000px){
   .bm-hero-full{background:#1F1B17;align-items:center!important}
-  .bm-hero-full>img{left:auto!important;width:56%!important;object-position:center 24%!important}
-  .bm-hero-shade{background:linear-gradient(90deg,#1F1B17 44%,rgba(31,27,23,.6) 50%,rgba(31,27,23,0) 62%),linear-gradient(0deg,rgba(20,17,14,.3) 0%,rgba(20,17,14,0) 25%)}
-  .bm-hero-text{max-width:min(600px,46vw)!important}
+  .bm-hero-full>img{transform:translateX(12%);object-position:center 20%!important}
+  .bm-hero-shade{background:linear-gradient(90deg,#1F1B17 0%,#1F1B17 12%,rgba(31,27,23,.78) 22%,rgba(31,27,23,.5) 36%,rgba(31,27,23,0) 50%),linear-gradient(0deg,rgba(20,17,14,.35) 0%,rgba(20,17,14,0) 22%)}
+  .bm-hero-text{max-width:min(560px,42vw)!important}
   .bm-hero-h1{font-size:clamp(52px,5.4vw,88px)!important}
 }
 @media (max-width:999px){
