@@ -706,7 +706,7 @@ class Component extends DCLogic {
       current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
       cases: cases.map((c, i) => ({ i, label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
       caseReady: s.caseOk[s.caseIdx], caseSoon: !s.caseOk[s.caseIdx],
-      caseHint: s.caseOk[s.caseIdx] ? `Arraste para comparar · ${cases[s.caseIdx].note}` : cases[s.caseIdx].note,
+      caseHint: s.caseOk[s.caseIdx] ? `Arraste para comparar · ${cases[s.caseIdx].note}` : '',
       caseNote: cases[s.caseIdx].note,
       beforeImg: cases[s.caseIdx].before, afterImg: cases[s.caseIdx].after,
       sliderRef: this.sliderRef, posPct: s.pos + '%', clipRight: (100 - s.pos) + '%',
