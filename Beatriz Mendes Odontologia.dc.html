@@ -2,10 +2,18 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="./support.js"></script>
 </head>
 <body>
+<noscript>
+  <div style="background:#1F1B17;color:#F7F4EF;padding:24px 20px;text-align:center;font-family:'Manrope',system-ui,sans-serif;border-bottom:2px solid #D9BF97">
+    <h2 style="margin:0 0 8px;font-family:'Cormorant',serif;font-size:28px;color:#D9BF97">Dra. Beatriz Mendes · Odontologia Estética</h2>
+    <p style="margin:0 0 6px;font-size:14px;color:#E6DFD4">CRO/SE 3730 · Clareamento Dental Personalizado e Facetas em Resina em Aracaju/SE</p>
+    <p style="margin:0 0 14px;font-size:13px;color:#BDB4A8">Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503 · Seg a sex: 09h às 18h</p>
+    <a href="https://wa.me/5579991125858?text=Ol%C3%A1%2C%20Dra.%20Beatriz!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." style="display:inline-block;padding:12px 24px;background:#D9BF97;color:#1F1B17;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none">Agendar pelo WhatsApp: (79) 99112-5858 →</a>
+  </div>
+</noscript>
 <x-dc>
 <helmet>
   <script src="./image-slot.js"></script>
@@ -32,12 +40,68 @@ a:hover{color:#8C6A43}
 ::selection{background:#E9DCC6}
 input,button{font-family:inherit}
 @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(140,106,67,.45)}70%{box-shadow:0 0 0 16px rgba(140,106,67,0)}100%{box-shadow:0 0 0 0 rgba(140,106,67,0)}}
+html,body{overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid #8C6A43;outline-offset:3px}
+input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217,191,151,.25)}
+/* Hero: conteúdo alinhado ao container de 1240px usado no resto do site */
+.bm-hero-inner{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,84px) 28px}
+.bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.15) 0%,rgba(20,17,14,.35) 55%,rgba(20,17,14,.82) 100%)}
+/* Tratamentos */
+.bm-treat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bm-treat-list{display:flex;flex-direction:column;min-width:0}
+.bm-treat-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bm-treat-photo:has(image-slot:not([data-filled]):not([data-editable])){display:none}
+/* Clínica: cartões de ambiente; a foto só aparece quando houver imagem no slot */
+.bm-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bm-space{display:flex;flex-direction:column;background:#FFFDF9;border:1px solid rgba(31,27,23,.08);border-radius:20px;overflow:hidden}
+.bm-space-photo{aspect-ratio:4/3;position:relative}
+.bm-space-photo:has(image-slot:not([data-filled]):not([data-editable])){display:none}
+.bm-space-body{padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px}
+.bm-space-icon{width:44px;height:44px;border-radius:999px;background:#EFEAE2;color:#8C6A43;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.bm-comfort{grid-column:1/-1;background:#1F1B17;color:#F7F4EF;border-radius:20px;padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:20px 40px;align-items:center}
+/* Contato */
+.bm-contact-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.bm-contact-info .bm-span2{grid-column:1/-1}
+.bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
+.bm-foot-link{display:inline-block;padding:10px 0}
+@media (max-width:999px){
+  .bm-treat-grid{grid-template-columns:minmax(0,1fr)}
+  .bm-treat-list{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:0 28px 6px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
+  .bm-treat-list::-webkit-scrollbar{display:none}
+  .bm-treat-btn{flex:none;scroll-snap-align:start;padding:12px 18px!important;border:1px solid rgba(247,244,239,.2)!important;border-radius:999px;gap:0!important}
+  .bm-treat-btn.is-active{background:#F7F4EF!important;color:#1F1B17!important;border-color:#F7F4EF!important}
+  .bm-treat-btn>span:first-child,.bm-treat-btn>span:last-child{display:none}
+  .bm-treat-btn>span{font-family:'Manrope',system-ui,sans-serif!important;font-size:14px!important;font-weight:600;white-space:nowrap}
+  .bm-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bm-comfort{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bm-comfort>:first-child{grid-column:1/-1}
+  .bm-portrait{aspect-ratio:4/3!important}
+  .bm-portrait img{object-position:center 20%}
+}
+@media (max-width:600px){
+  .bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.1) 0%,rgba(20,17,14,.45) 40%,rgba(20,17,14,.9) 100%)}
+  .bm-hero-full{min-height:calc(100svh - 130px)!important}
+  .bm-hero-inner{padding:32px 20px 36px}
+  .bm-hero-inner .bm-btn{flex:1 1 100%;text-align:center}
+  .bm-wrap{padding-left:20px!important;padding-right:20px!important}
+  .bm-treat-list{margin:0 -20px;padding:0 20px 6px;scroll-padding-inline:20px}
+  .bm-map-btns>a{flex-basis:100%!important}
+  .bm-treat-stats{grid-template-columns:minmax(0,1fr)}
+  .bm-treat-cta{align-self:stretch!important;justify-content:center}
+  .bm-gallery{grid-template-columns:minmax(0,1fr)}
+  .bm-comfort{grid-template-columns:minmax(0,1fr);gap:14px}
+  .bm-portrait{aspect-ratio:1/1.05!important}
+  .bm-contact-info{grid-template-columns:minmax(0,1fr)}
+  .bm-testi-quote{font-size:26px!important;min-height:0!important}
+  .bm-float{right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:13px 18px 13px 15px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </helmet>
 
 <header style="position:sticky;top:0;z-index:50;background:rgba(247,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,27,23,.08)">
   <div style="background:#1F1B17;color:#E6DFD4;font-size:12px;letter-spacing:.05em;text-align:center;padding:8px 16px;text-wrap:balance">Segunda a sexta · <strong style="color:#D9BF97;font-weight:600">09:00–18:00, com hora marcada</strong> · Sábado e domingo fechado</div>
-  <div style="max-width:1240px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+  <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
     <a href="#top" style="display:flex;flex-direction:column;line-height:1">
       <span style="font-family:'Cormorant',serif;font-size:26px;font-weight:500;letter-spacing:.01em">Beatriz Mendes</span>
       <span style="font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#6B635A;margin-top:5px;white-space:nowrap">Odontologia Estética</span>
@@ -54,19 +118,20 @@ input,button{font-family:inherit}
       <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s" style-hover="background:#8C6A43;color:#F7F4EF">Agendar avaliação</a>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ toggleMenu }}" style="width:44px;height:44px;border-radius:999px;border:1px solid rgba(31,27,23,.15);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer" aria-label="Menu">
-        <span style="width:18px;height:1.5px;background:#1F1B17"></span>
-        <span style="width:18px;height:1.5px;background:#1F1B17"></span>
+      <button onClick="{{ toggleMenu }}" style="position:relative;flex:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(31,27,23,.15);background:transparent;cursor:pointer" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}">
+        <span style="position:absolute;left:12px;top:50%;width:18px;height:1.5px;background:#1F1B17;transition:transform .25s;transform:{{ bar1 }}"></span>
+        <span style="position:absolute;left:12px;top:50%;width:18px;height:1.5px;background:#1F1B17;transition:transform .25s;transform:{{ bar2 }}"></span>
       </button>
     </sc-if>
   </div>
   <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
-    <nav style="display:flex;flex-direction:column;padding:8px 28px 24px;gap:4px;font-size:17px;font-weight:500;border-top:1px solid rgba(31,27,23,.08)">
+    <nav class="bm-wrap" style="display:flex;flex-direction:column;padding:8px 28px 24px;gap:4px;font-size:17px;font-weight:500;border-top:1px solid rgba(31,27,23,.08);max-height:calc(100svh - 130px);overflow-y:auto">
       <a href="#tratamentos" onClick="{{ closeMenu }}" style="padding:12px 0">Tratamentos</a>
       <a href="#resultados" onClick="{{ closeMenu }}" style="padding:12px 0">Resultados</a>
       <a href="#sobre" onClick="{{ closeMenu }}" style="padding:12px 0">A Dra.</a>
       <a href="#clinica" onClick="{{ closeMenu }}" style="padding:12px 0">Clínica</a>
       <a href="#faq" onClick="{{ closeMenu }}" style="padding:12px 0">Dúvidas</a>
+      <a href="#contato" onClick="{{ closeMenu }}" style="padding:12px 0">Contato</a>
       <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="margin-top:10px;padding:15px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;text-align:center;font-size:15px;font-weight:600">Agendar pelo WhatsApp</a>
     </nav>
   </sc-if>
@@ -75,7 +140,7 @@ input,button{font-family:inherit}
 <main id="top">
 
 <sc-if value="{{ heroSplit }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) 28px clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,84px);align-items:center">
+<section class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) 28px clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,84px);align-items:center">
   <div style="display:flex;flex-direction:column;gap:30px">
     <div style="display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">
       <span style="width:36px;height:1px;background:#8C6A43"></span>Clareamento dental · Aracaju
@@ -104,24 +169,26 @@ input,button{font-family:inherit}
 
 <sc-if value="{{ heroFull }}" hint-placeholder-val="{{ true }}">
 <section>
-  <div style="position:relative;min-height:calc(100svh - 114px);overflow:hidden;display:flex;align-items:flex-end">
-    <img src="assets/hero.jpg" alt="Sorriso após clareamento dental" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.15) 0%,rgba(20,17,14,.35) 55%,rgba(20,17,14,.82) 100%)"></div>
-    <div style="position:relative;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:28px;max-width:900px;color:#F7F4EF">
-      <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Clareamento dental · Aracaju</div>
-      <h1 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(48px,7.5vw,104px);line-height:.96;letter-spacing:-.015em;text-wrap:balance">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
-      <p style="margin:0;font-size:18px;line-height:1.7;color:#E6DFD4;max-width:560px">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px">
-        <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="padding:18px 30px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Agendar pelo WhatsApp →</a>
-        <a href="#tratamentos" style="padding:18px 26px;border:1px solid rgba(247,244,239,.35);color:#F7F4EF;border-radius:999px;font-size:15px;font-weight:600" style-hover="color:#F7F4EF;border-color:#F7F4EF">Conhecer tratamentos</a>
+  <div class="bm-hero-full" style="position:relative;min-height:calc(100svh - 114px);overflow:hidden;display:flex;align-items:flex-end">
+    <img src="assets/hero.jpg" alt="Sorriso após clareamento dental" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
+    <div class="bm-hero-shade" style="position:absolute;inset:0"></div>
+    <div class="bm-hero-inner">
+     <div style="display:flex;flex-direction:column;gap:clamp(20px,3vw,28px);max-width:860px;color:#F7F4EF">
+      <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#E9D5B3;font-weight:600;text-shadow:0 1px 12px rgba(20,17,14,.6)">Clareamento dental · Aracaju</div>
+      <h1 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(42px,7.5vw,104px);line-height:.98;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px rgba(20,17,14,.35)">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
+      <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#E6DFD4;max-width:560px;text-wrap:pretty">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="bm-btn" href="{{ waGeneric }}" target="_blank" rel="noopener" style="padding:18px 30px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s" style-hover="background:#D9BF97;color:#1F1B17">Agendar pelo WhatsApp →</a>
+        <a class="bm-btn" href="#tratamentos" style="padding:18px 26px;border:1px solid rgba(247,244,239,.35);color:#F7F4EF;border-radius:999px;font-size:15px;font-weight:600;transition:border-color .2s" style-hover="color:#F7F4EF;border-color:#F7F4EF">Conhecer tratamentos</a>
       </div>
+     </div>
     </div>
   </div>
 </section>
 </sc-if>
 
 <section id="tratamentos" style="background:#1F1B17;color:#F7F4EF;scroll-margin-top:70px">
-  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:56px">
+  <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:clamp(32px,5vw,56px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
         <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Tratamentos</span>
@@ -129,10 +196,10 @@ input,button{font-family:inherit}
       </div>
       <p style="margin:0;max-width:380px;color:#BDB4A8;line-height:1.7;font-size:15px">Selecione um tratamento para ver como funciona, quanto tempo leva e para quem é indicado.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:start">
-      <div style="display:flex;flex-direction:column">
+    <div class="bm-treat-grid">
+      <div class="bm-treat-list" role="tablist" aria-label="Tratamentos">
         <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="7">
-          <button onClick="{{ t.select }}" style="display:flex;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;border-bottom:1px solid rgba(247,244,239,.12);color:{{ t.color }};text-align:left;cursor:pointer;transition:color .2s,padding .25s;padding-left:{{ t.indent }}">
+          <button class="bm-treat-btn {{ t.cls }}" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}" style="display:flex;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;border-bottom:1px solid rgba(247,244,239,.12);color:{{ t.color }};text-align:left;cursor:pointer;transition:color .2s,padding .25s;padding-left:{{ t.indent }}">
             <span style="font:500 11px 'JetBrains Mono',monospace;color:#8A8076;width:24px">{{ t.num }}</span>
             <span style="flex:1;font-family:'Cormorant',serif;font-size:clamp(22px,2.2vw,28px);line-height:1.15">{{ t.name }}</span>
             <span style="font-size:18px;opacity:{{ t.arrow }};transition:opacity .2s;color:#D9BF97">→</span>
@@ -140,7 +207,7 @@ input,button{font-family:inherit}
         </sc-for>
       </div>
       <div style="background:#2A251F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="position:relative;aspect-ratio:16/10;overflow:hidden">
+        <div class="bm-treat-photo" style="position:relative;aspect-ratio:16/10;overflow:hidden">
           <image-slot id="{{ current.slotId }}" shape="rect" fit="cover" placeholder="Foto do tratamento"></image-slot>
           <span style="position:absolute;bottom:14px;left:14px;padding:6px 13px;border-radius:999px;background:rgba(31,27,23,.75);color:#F7F4EF;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;pointer-events:none">Resultado</span>
         </div>
@@ -152,19 +219,19 @@ input,button{font-family:inherit}
           </div>
           <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.05">{{ current.name }}</h3>
           <p style="margin:0;color:#CFC6BA;line-height:1.75;font-size:15px;text-wrap:pretty">{{ current.desc }}</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:rgba(247,244,239,.1);border-radius:14px;overflow:hidden">
+          <div class="bm-treat-stats" style="gap:1px;background:rgba(247,244,239,.1);border-radius:14px;overflow:hidden">
             <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Sessões</span><span style="font-size:15px">{{ current.sessions }}</span></div>
             <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Duração</span><span style="font-size:15px">{{ current.duration }}</span></div>
             <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Indicado para</span><span style="font-size:15px">{{ current.for }}</span></div>
           </div>
-          <a href="{{ current.wa }}" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Quero saber sobre este tratamento →</a>
+          <a class="bm-treat-cta" href="{{ current.wa }}" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;text-align:center;transition:background .2s;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Quero saber sobre este tratamento →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="resultados" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
+<section id="resultados" class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
     <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
       <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Antes e depois</span>
@@ -192,13 +259,13 @@ input,button{font-family:inherit}
 </section>
 
 <section id="sobre" style="background:#EFEAE2;scroll-margin-top:70px">
-  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
-    <div style="aspect-ratio:1/1.1;border-radius:24px;overflow:hidden"><img src="assets/portrait-sobre.jpg" alt="Dra. Beatriz Mendes" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+    <div class="bm-portrait" style="aspect-ratio:1/1.1;border-radius:24px;overflow:hidden"><img src="assets/portrait-sobre.jpg" alt="Dra. Beatriz Mendes" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
     <div style="display:flex;flex-direction:column;gap:26px">
       <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Sobre a Dra.</span>
       <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02">Dra. Beatriz Mendes</h2>
       <p style="margin:0;font-family:'Cormorant',serif;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:#5A534B;text-wrap:pretty">“Clarear não é deixar todos os sorrisos iguais. É devolver a cada um a luz que combina com o rosto de quem sorri.”</p>
-      <p style="margin:0;font-size:15px;line-height:1.8;color:#5A534B;text-wrap:pretty">Dra. Beatriz Mendes | Dentista Aracaju | Faceta em resina | Clareamento é dentista em Jardins, Aracaju, com atuação em dentística. Avaliação média de 5.0 no Google, com 5 avaliações de pacientes. O contato pode ser feito por telefone ou WhatsApp diretamente pela página do profissional. Nos comentários publicados neste perfil, os pontos mais citados pelos pacientes são atendimento acolhedor.</p>
+      <p style="margin:0;font-size:15px;line-height:1.8;color:#5A534B;text-wrap:pretty">Cirurgiã-dentista com atuação em dentística e estética do sorriso, a Dra. Beatriz atende no bairro Jardins, em Aracaju, com foco em clareamento dental e facetas em resina. Cada tratamento começa com uma avaliação cuidadosa e é conduzido com atendimento próximo e acolhedor — o ponto mais lembrado por suas pacientes.</p>
       <div style="display:flex;align-items:center;gap:10px">
         <div style="display:flex;gap:2px;color:#8C6A43;font-size:15px;letter-spacing:2px">★★★★★</div>
         <span style="font-size:14px;font-weight:600;color:#1F1B17">5.0</span>
@@ -213,7 +280,7 @@ input,button{font-family:inherit}
   </div>
 </section>
 
-<section id="clinica" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
+<section id="clinica" class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
     <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
       <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Estrutura</span>
@@ -221,42 +288,68 @@ input,button{font-family:inherit}
     </div>
     <p style="margin:0;max-width:380px;color:#5A534B;line-height:1.7;font-size:15px">Ambiente silencioso, protocolos rigorosos de biossegurança e equipamentos atualizados para clareamento com conforto.</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
-    <div style="grid-column:span 2;min-height:360px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">RECEPÇÃO</div>
-    <div style="min-height:360px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">CONSULTÓRIO</div>
-    <div style="min-height:260px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">SALA DE CLAREAMENTO</div>
-    <div style="min-height:260px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">ESTERILIZAÇÃO</div>
-    <div style="min-height:260px;border-radius:20px;background:#1F1B17;color:#F7F4EF;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
-      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#D9BF97;font-weight:700">Conforto</span>
-      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.5;color:#E6DFD4">
-        <span>Controle de sensibilidade em todas as etapas</span>
-        <span>Estacionamento conveniado</span>
-        <span>Wi-Fi, café e ambiente climatizado</span>
+  <div class="bm-gallery">
+    <div class="bm-space">
+      <div class="bm-space-photo"><image-slot id="space-recepcao" shape="rect" fit="cover" placeholder="Foto da recepção"></image-slot></div>
+      <div class="bm-space-body">
+        <span class="bm-space-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M6 19v2M18 19v2"/></svg></span>
+        <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:500;font-size:26px;line-height:1.1">Recepção</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#5A534B">Espaço tranquilo e climatizado, com café e Wi-Fi, para você chegar sem pressa.</p>
       </div>
+    </div>
+    <div class="bm-space">
+      <div class="bm-space-photo"><image-slot id="space-consultorio" shape="rect" fit="cover" placeholder="Foto do consultório"></image-slot></div>
+      <div class="bm-space-body">
+        <span class="bm-space-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C10.5 4 8.5 3.5 7 4 4.5 4.8 4 7.5 4.6 10c.5 2 1 4 1.4 6.5.3 2 .8 4.5 2 4.5 1.5 0 1.6-3 2-5 .3-1.3 1-2 2-2s1.7.7 2 2c.4 2 .5 5 2 5 1.2 0 1.7-2.5 2-4.5.4-2.5.9-4.5 1.4-6.5.6-2.5.1-5.2-2.4-6-1.5-.5-3.5 0-5 1.5z"/></svg></span>
+        <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:500;font-size:26px;line-height:1.1">Consultório</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#5A534B">Equipamentos atualizados e atendimento individual, uma paciente por vez.</p>
+      </div>
+    </div>
+    <div class="bm-space">
+      <div class="bm-space-photo"><image-slot id="space-clareamento" shape="rect" fit="cover" placeholder="Foto da sala de clareamento"></image-slot></div>
+      <div class="bm-space-body">
+        <span class="bm-space-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:500;font-size:26px;line-height:1.1">Sala de clareamento</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#5A534B">Tecnologia de consultório com controle de sensibilidade em todas as etapas.</p>
+      </div>
+    </div>
+    <div class="bm-space">
+      <div class="bm-space-photo"><image-slot id="space-esterilizacao" shape="rect" fit="cover" placeholder="Foto da esterilização"></image-slot></div>
+      <div class="bm-space-body">
+        <span class="bm-space-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:500;font-size:26px;line-height:1.1">Biossegurança</h3>
+        <p style="margin:0;font-size:14px;line-height:1.65;color:#5A534B">Protocolos rigorosos de limpeza e esterilização de todo o instrumental.</p>
+      </div>
+    </div>
+    <div class="bm-comfort">
+      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#D9BF97;font-weight:700">Conforto</span>
+      <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Controle de sensibilidade em todas as etapas</span>
+      <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Estacionamento conveniado</span>
+      <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Wi-Fi, café e ambiente climatizado</span>
     </div>
   </div>
 </section>
 
 <section style="background:#1F1B17;color:#F7F4EF">
-  <div style="max-width:1000px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px">
+  <div class="bm-wrap" style="max-width:1000px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px">
     <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Depoimentos</span>
     <div style="display:flex;gap:4px;color:#D9BF97;font-size:16px;letter-spacing:4px">★★★★★</div>
-    <p style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.25;text-wrap:balance;min-height:3.8em">“{{ testi.quote }}”</p>
+    <p class="bm-testi-quote" aria-live="polite" style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.25;text-wrap:balance;min-height:3.8em">“{{ testi.quote }}”</p>
     <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">{{ testi.name }}</span><span style="font-size:13px;color:#BDB4A8">{{ testi.treat }}</span></div>
     <div style="display:flex;align-items:center;gap:18px">
       <button onClick="{{ prevTesti }}" aria-label="Anterior" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(247,244,239,.25);background:transparent;color:#F7F4EF;font-size:18px;cursor:pointer" style-hover="background:#F7F4EF;color:#1F1B17">←</button>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;gap:2px">
         <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
-          <button onClick="{{ d.select }}" aria-label="Depoimento" style="width:{{ d.w }};height:6px;border-radius:999px;border:none;background:{{ d.bg }};cursor:pointer;transition:all .3s;padding:0"></button>
+          <button class="bm-dot" onClick="{{ d.select }}" aria-label="{{ d.label }}"><span style="display:block;width:{{ d.w }};height:6px;border-radius:999px;background:{{ d.bg }};transition:all .3s"></span></button>
         </sc-for>
       </div>
       <button onClick="{{ nextTesti }}" aria-label="Próximo" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(247,244,239,.25);background:transparent;color:#F7F4EF;font-size:18px;cursor:pointer" style-hover="background:#F7F4EF;color:#1F1B17">→</button>
     </div>
-    <a href="{{ reviewsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid rgba(217,191,151,.45);border-radius:999px;color:#D9BF97;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Ver avaliações no Google →</a>
+    <a href="{{ reviewsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid rgba(217,191,151,.45);border-radius:999px;color:#D9BF97;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Ver avaliações no Google →</a>
   </div>
 </section>
 
-<section style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+<section class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
   <div style="display:flex;flex-direction:column;gap:18px">
     <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Convênios e pagamento</span>
     <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(34px,3.8vw,50px);line-height:1.05;text-wrap:balance">Atendimento particular, com reembolso facilitado.</h2>
@@ -273,7 +366,7 @@ input,button{font-family:inherit}
 </section>
 
 <section id="faq" style="background:#EFEAE2;scroll-margin-top:70px">
-  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,80px);align-items:start">
+  <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,80px);align-items:start">
     <div style="display:flex;flex-direction:column;gap:18px">
       <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Dúvidas frequentes</span>
       <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02">Antes de agendar.</h2>
@@ -295,13 +388,13 @@ input,button{font-family:inherit}
   </div>
 </section>
 
-<section id="contato" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;scroll-margin-top:70px">
+<section id="contato" class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;scroll-margin-top:70px">
   <div style="background:#1F1B17;color:#F7F4EF;border-radius:28px;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:28px">
     <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Agende sua avaliação</span>
     <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(34px,3.8vw,52px);line-height:1.04">Três toques e sua mensagem está pronta.</h2>
     <div style="display:flex;flex-direction:column;gap:10px">
       <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BDB4A8">Seu nome</span>
-      <input value="{{ formName }}" onInput="{{ setName }}" placeholder="Como podemos te chamar?" style="padding:16px 18px;border-radius:14px;border:1px solid rgba(247,244,239,.18);background:rgba(247,244,239,.05);color:#F7F4EF;font-size:15px;outline:none">
+      <input value="{{ formName }}" onInput="{{ setName }}" placeholder="Como podemos te chamar?" autocomplete="given-name" aria-label="Seu nome" style="width:100%;padding:16px 18px;border-radius:14px;border:1px solid rgba(247,244,239,.18);background:rgba(247,244,239,.05);color:#F7F4EF;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s">
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BDB4A8">Interesse</span>
@@ -320,7 +413,7 @@ input,button{font-family:inherit}
       </div>
     </div>
     <div style="padding:16px 18px;border-radius:14px;background:rgba(247,244,239,.05);border:1px dashed rgba(247,244,239,.18);font-size:14px;line-height:1.6;color:#CFC6BA">{{ preview }}</div>
-    <a href="{{ waForm }}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:18px 28px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:700" style-hover="background:#D9BF97;color:#1F1B17">Enviar pelo WhatsApp →</a>
+    <a href="{{ waForm }}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:18px 28px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:700" style-hover="background:#D9BF97;color:#1F1B17">Enviar pelo WhatsApp →</a>
   </div>
   <div style="display:flex;flex-direction:column;gap:24px">
     <div style="flex:1;min-height:340px;border-radius:28px;overflow:hidden;background:#E4DCD0;display:flex">
@@ -335,13 +428,13 @@ input,button{font-family:inherit}
         </div>
       </sc-if>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <div class="bm-map-btns" style="display:flex;flex-wrap:wrap;gap:10px">
       <a href="{{ gmapsDir }}" target="_blank" rel="noopener" style="flex:1;min-width:160px;display:flex;justify-content:center;padding:15px 20px;border-radius:999px;background:#1F1B17;color:#F7F4EF;font-size:14px;font-weight:600" style-hover="background:#8C6A43;color:#F7F4EF">Como chegar · Google Maps</a>
       <a href="{{ wazeDir }}" target="_blank" rel="noopener" style="flex:1;min-width:160px;display:flex;justify-content:center;padding:15px 20px;border-radius:999px;border:1px solid rgba(31,27,23,.2);color:#1F1B17;font-size:14px;font-weight:600" style-hover="border-color:#1F1B17;color:#1F1B17">Abrir no Waze</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:4px 4px 0">
-      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Endereço</span><span style="font-size:15px;line-height:1.6">Centro Médico Jardins, Clínica Dandelion<br>Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503<br>Jardins, Aracaju/SE, 49026-010</span></div>
-      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Telefone</span><span style="font-size:15px;line-height:1.6">(79) 99112-5858</span></div>
+    <div class="bm-contact-info" style="padding:4px 4px 0">
+      <div class="bm-span2" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Endereço</span><span style="font-size:15px;line-height:1.6">Centro Médico Jardins, Clínica Dandelion<br>Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503<br>Jardins, Aracaju/SE, 49026-010</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Telefone</span><a href="tel:+5579991125858" style="font-size:15px;line-height:1.6;align-self:flex-start">(79) 99112-5858</a></div>
       <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Horários</span><span style="font-size:15px;line-height:1.6">Segunda a sexta · 09:00–18:00 (com hora marcada)<br>Sábado e domingo · fechado</span></div>
     </div>
   </div>
@@ -350,22 +443,22 @@ input,button{font-family:inherit}
 </main>
 
 <footer style="border-top:1px solid rgba(31,27,23,.1)">
-  <div style="max-width:1240px;margin:0 auto;padding:36px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:#6B635A">
+  <div class="bm-wrap bm-footer" style="max-width:1240px;margin:0 auto;padding:36px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:#6B635A">
     <div style="display:flex;flex-direction:column;line-height:1"><span style="font-family:'Cormorant',serif;font-size:22px;color:#1F1B17">Beatriz Mendes</span><span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-top:5px">Odontologia Estética</span></div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <span>Responsável técnica: Dra. Beatriz Mendes · CRO/SE 3730</span>
       <span>Seg a sex · 09:00–18:00 (com hora marcada) · Sáb e dom fechado</span>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:20px">
-      <a href="{{ instagramUrl }}" target="_blank" rel="noopener" style="color:#6B635A">Instagram</a>
-      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="color:#6B635A">WhatsApp</a>
-      <button onClick="{{ openPrivacy }}" style="background:none;border:none;padding:0;color:#6B635A;font-size:13px;cursor:pointer;text-decoration:underline">Política de privacidade</button>
+    <div style="display:flex;flex-wrap:wrap;column-gap:22px">
+      <sc-if value="{{ instagramOn }}" hint-placeholder-val="{{ false }}"><a href="{{ instagramUrl }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A">Instagram</a></sc-if>
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A">WhatsApp</a>
+      <button class="bm-foot-link" onClick="{{ openPrivacy }}" style="background:none;border:none;padding:10px 0;color:#6B635A;font-size:13px;cursor:pointer;text-decoration:underline">Política de privacidade</button>
     </div>
   </div>
 </footer>
 
 <sc-if value="{{ showFloat }}" hint-placeholder-val="{{ false }}">
-  <a href="{{ waGeneric }}" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px -10px rgba(31,27,23,.5);animation:waPulse 2.6s infinite" style-hover="background:#8C6A43;color:#F7F4EF">
+  <a href="{{ waGeneric }}" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp" class="bm-float" style="position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px -10px rgba(31,27,23,.5);animation:waPulse 2.6s infinite" style-hover="background:#8C6A43;color:#F7F4EF">
     <span style="width:10px;height:10px;border-radius:999px;background:#6FCF97"></span>Fale conosco
   </a>
 </sc-if>
@@ -397,15 +490,29 @@ input,button{font-family:inherit}
 </sc-if>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5579991125858&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;address&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Centro Médico Jardins, Av. Ministro Geraldo Barreto Sobral, 3131, Aracaju, SE, 49026-010&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleReviewsUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleAnalyticsId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;metaPixelId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;split&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'split'|'fullbleed'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;floatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5579991125858&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;address&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503, Jardins, Aracaju, SE, 49026-010&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.instagram.com/beatrizmendessdentista/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleReviewsUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleAnalyticsId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;metaPixelId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;split&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'split'|'fullbleed'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;floatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
 class Component extends DCLogic {
-  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false };
+  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false, fab: false };
   sliderRef = React.createRef();
 
   componentDidMount() {
-    this.onResize = () => this.setState({ mobile: window.innerWidth < 1080 });
+    this.onResize = () => this.setState(s => {
+      const mobile = window.innerWidth < 1080;
+      return { mobile, menu: mobile ? s.menu : false };
+    });
     this.onResize();
     window.addEventListener('resize', this.onResize);
+    // Botão flutuante: aparece após o hero e some perto do rodapé para não cobrir os links finais
+    this.onScroll = () => {
+      const y = window.scrollY, vh = window.innerHeight;
+      const nearEnd = y + vh > document.documentElement.scrollHeight - 260;
+      const fab = y > vh * 0.6 && !nearEnd;
+      if (fab !== this.state.fab) this.setState({ fab });
+    };
+    this.onScroll();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onKey = (e) => { if (e.key === 'Escape') this.setState({ menu: false, privacy: false }); };
+    document.addEventListener('keydown', this.onKey);
     this.timer = setInterval(() => this.setState(s => ({ ti: (s.ti + 1) % 5 })), 7000);
     let c = null; try { c = localStorage.getItem('bm_consent'); } catch (e) {}
     this.setState({ consent: c || 'pending' });
@@ -418,7 +525,12 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this.onClick);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
+  
+  resetTimer() {
+    clearInterval(this.timer);
+    this.timer = setInterval(() => this.setState(s => ({ ti: (s.ti + 1) % 5 })), 7000);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
 
   loadTracking() {
     if (this.tracked) return; this.tracked = true;
@@ -488,7 +600,7 @@ class Component extends DCLogic {
     const nm = s.name.trim();
     const msg = `Olá, Dra. Beatriz! ${nm ? 'Meu nome é ' + nm + '. ' : ''}Tenho interesse em ${interests[s.interest].toLowerCase()} e ${s.period === 2 ? 'tenho disponibilidade em qualquer horário' : 'prefiro atendimento no período da ' + periods[s.period].toLowerCase()}.`;
     const heroVariant = this.props.heroVariant ?? 'fullbleed';
-    const addr = (this.props.address ?? 'Centro Médico Jardins, Av. Ministro Geraldo Barreto Sobral, 3131, Aracaju, SE, 49026-010').trim();
+    const addr = (this.props.address ?? 'Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503, Jardins, Aracaju, SE, 49026-010').trim();
     const ea = encodeURIComponent(addr);
     const mapOn = s.consent === 'accepted' || s.mapOn;
     const showBanner = s.consent === 'pending';
@@ -496,19 +608,21 @@ class Component extends DCLogic {
     return {
       isDesktop: !s.mobile, isMobile: s.mobile, menuVisible: s.mobile && s.menu,
       toggleMenu: () => this.setState(p => ({ menu: !p.menu })), closeMenu: () => this.setState({ menu: false }),
+      menuLabel: s.menu ? 'Fechar menu' : 'Abrir menu', menuExpanded: s.menu ? 'true' : 'false',
+      bar1: s.menu ? 'rotate(45deg)' : 'translateY(-4px)', bar2: s.menu ? 'rotate(-45deg)' : 'translateY(3px)',
       heroSplit: heroVariant === 'split', heroFull: heroVariant === 'fullbleed',
-      showFloat: (this.props.floatingWhatsApp ?? true) && !showBanner && s.consent !== null,
+      showFloat: (this.props.floatingWhatsApp ?? true) && !showBanner && s.consent !== null && s.fab && !s.menu,
       mapOn, mapOff: !mapOn, loadMap: () => this.setState({ mapOn: true }),
       mapSrc: 'https://www.google.com/maps?q=' + ea + '&z=15&output=embed',
       gmapsDir: 'https://www.google.com/maps/dir/?api=1&destination=' + ea,
       wazeDir: 'https://waze.com/ul?q=' + ea + '&navigate=yes',
       reviewsUrl: (this.props.googleReviewsUrl ?? '').trim() || 'https://www.google.com/search?q=' + encodeURIComponent('Dra. Beatriz Mendes dentista Aracaju avaliações'),
-      instagramUrl: (this.props.instagram ?? '').trim() || 'https://www.instagram.com/',
+      instagramUrl: (this.props.instagram ?? '').trim(), instagramOn: !!(this.props.instagram ?? '').trim(),
       showBanner, privacyOpen: s.privacy,
       openPrivacy: () => this.setState({ privacy: true }), closePrivacy: () => this.setState({ privacy: false }), stop: (e) => e.stopPropagation(),
       acceptCookies: () => this.setConsent('accepted'), rejectCookies: () => this.setConsent('rejected'), resetConsent: () => this.setConsent(null),
       waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
-      treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, select: () => this.setState({ t: i }) })),
+      treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, cls: i === s.t ? 'is-active' : '', selected: i === s.t ? 'true' : 'false', select: () => this.setState({ t: i }) })),
       current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
       cases: cases.map((c, i) => ({ label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
       caseNote: cases[s.caseIdx].note,
@@ -518,9 +632,9 @@ class Component extends DCLogic {
       onMove: (e) => { if (this.state.drag) this.setPos(e); },
       onUp: () => this.setState({ drag: false }),
       testi: testis[s.ti],
-      dots: testis.map((_, i) => ({ w: i === s.ti ? '28px' : '6px', bg: i === s.ti ? '#D9BF97' : 'rgba(247,244,239,.3)', select: () => { clearInterval(this.timer); this.setState({ ti: i }); } })),
-      prevTesti: () => { clearInterval(this.timer); this.setState(p => ({ ti: (p.ti + 4) % 5 })); },
-      nextTesti: () => { clearInterval(this.timer); this.setState(p => ({ ti: (p.ti + 1) % 5 })); },
+      dots: testis.map((_, i) => ({ label: `Depoimento ${i + 1} de ${testis.length}`, w: i === s.ti ? '28px' : '6px', bg: i === s.ti ? '#D9BF97' : 'rgba(247,244,239,.3)', select: () => { this.setState({ ti: i }); this.resetTimer(); } })),
+      prevTesti: () => { this.setState(p => ({ ti: (p.ti + 4) % 5 })); this.resetTimer(); },
+      nextTesti: () => { this.setState(p => ({ ti: (p.ti + 1) % 5 })); this.resetTimer(); },
       faqs: F.map((f, i) => ({ ...f, rot: i === s.faq ? '45deg' : '0deg', rows: i === s.faq ? '1fr' : '0fr', toggle: () => this.setState(p => ({ faq: p.faq === i ? -1 : i })) })),
       formName: s.name, setName: (e) => this.setState({ name: e.target.value }),
       interestChips: interests.map((l, i) => ({ label: l, ...chip(i === s.interest), select: () => this.setState({ interest: i }) })),

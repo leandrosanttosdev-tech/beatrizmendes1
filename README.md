@@ -87,7 +87,7 @@ No arquivo [`index.html`](index.html), na tag `<script type="text/x-dc" data-dc-
 | :--- | :--- | :--- |
 | `whatsapp` | Número internacional do WhatsApp (apenas dígitos) | `5579991125858` |
 | `address` | Endereço completo para mapas e rotas | `Centro Médico Jardins, Clínica Dandelion, sala 503...` |
-| `instagram` | URL do perfil comercial no Instagram | `""` *(Pode inserir `https://instagram.com/seu_perfil`)* |
+| `instagram` | URL do perfil comercial no Instagram | `https://www.instagram.com/beatrizmendessdentista/` |
 | `googleReviewsUrl` | Link direto para avaliações no Google Meu Negócio | `""` |
 | `googleAnalyticsId` | ID do Google Analytics (ex: `G-XXXXXXXXXX`) | `""` *(Ativado sob consentimento)* |
 | `metaPixelId` | ID do Meta Pixel do Facebook/Instagram | `""` *(Ativado sob consentimento)* |
