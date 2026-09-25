@@ -66,6 +66,14 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
+/* Computador/notebook: foto à direita com o rosto inteiro, texto à esquerda sobre fundo escuro */
+@media (min-width:1000px){
+  .bm-hero-full{background:#1F1B17;align-items:center!important}
+  .bm-hero-full>img{left:auto!important;width:56%!important;object-position:center 24%!important}
+  .bm-hero-shade{background:linear-gradient(90deg,#1F1B17 44%,rgba(31,27,23,.6) 50%,rgba(31,27,23,0) 62%),linear-gradient(0deg,rgba(20,17,14,.3) 0%,rgba(20,17,14,0) 25%)}
+  .bm-hero-text{max-width:min(600px,46vw)!important}
+  .bm-hero-h1{font-size:clamp(52px,5.4vw,88px)!important}
+}
 @media (max-width:999px){
   .bm-treat-grid{grid-template-columns:minmax(0,1fr)}
   .bm-treat-list{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:0 28px 6px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
@@ -177,9 +185,9 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
     <img src="assets/hero.jpg" alt="Sorriso após clareamento dental" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
     <div class="bm-hero-shade" style="position:absolute;inset:0"></div>
     <div class="bm-hero-inner">
-     <div style="display:flex;flex-direction:column;gap:clamp(20px,3vw,28px);max-width:860px;color:#F7F4EF">
+     <div class="bm-hero-text" style="display:flex;flex-direction:column;gap:clamp(20px,3vw,28px);max-width:860px;color:#F7F4EF">
       <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#E9D5B3;font-weight:600;text-shadow:0 1px 12px rgba(20,17,14,.6)">Clareamento dental · Aracaju</div>
-      <h1 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(42px,7.5vw,104px);line-height:.98;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px rgba(20,17,14,.35)">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
+      <h1 class="bm-hero-h1" style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(42px,7.5vw,104px);line-height:.98;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px rgba(20,17,14,.35)">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
       <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#E6DFD4;max-width:560px;text-wrap:pretty">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
         <a class="bm-btn" href="{{ waGeneric }}" target="_blank" rel="noopener" style="padding:18px 30px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s" style-hover="background:#D9BF97;color:#1F1B17">Agendar pelo WhatsApp →</a>
