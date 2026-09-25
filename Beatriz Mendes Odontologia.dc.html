@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <script src="./image-slot.js"></script>
+<title>Dra. Beatriz Mendes | Clareamento Dental em Aracaju</title>
+<meta name="description" content="Clareamento dental personalizado em Aracaju/SE com a Dra. Beatriz Mendes (CRO/SE 3730). Atendimento exclusivo com hora marcada. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#1F1B17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dra. Beatriz Mendes | Clareamento Dental em Aracaju">
+<meta property="og:description" content="Um sorriso mais claro, sem perder a naturalidade. Atendimento exclusivo com hora marcada.">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1B17'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23D9BF97'%3EB%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Dra. Beatriz Mendes — Odontologia Estética","description":"Clareamento dental e estética do sorriso em Aracaju/SE.","image":"assets/hero.jpg","address":{"@type":"PostalAddress","addressLocality":"Aracaju","addressRegion":"SE","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"priceRange":"$$$"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F4EF;color:#1F1B17;font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#1F1B17;text-decoration:none}
+a:hover{color:#8C6A43}
+::selection{background:#E9DCC6}
+input,button{font-family:inherit}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(140,106,67,.45)}70%{box-shadow:0 0 0 16px rgba(140,106,67,0)}100%{box-shadow:0 0 0 0 rgba(140,106,67,0)}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(247,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,27,23,.08)">
+  <div style="background:#1F1B17;color:#E6DFD4;font-size:12px;letter-spacing:.05em;text-align:center;padding:8px 16px;text-wrap:balance">Segunda a sexta · <strong style="color:#D9BF97;font-weight:600">09:00–18:00, com hora marcada</strong> · Sábado e domingo fechado</div>
+  <div style="max-width:1240px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#top" style="display:flex;flex-direction:column;line-height:1">
+      <span style="font-family:'Cormorant',serif;font-size:26px;font-weight:500;letter-spacing:.01em">Beatriz Mendes</span>
+      <span style="font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#6B635A;margin-top:5px;white-space:nowrap">Odontologia Estética</span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:30px;font-size:14px;font-weight:500;white-space:nowrap">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#sobre">A Dra.</a>
+        <a href="#clinica">Clínica</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s" style-hover="background:#8C6A43;color:#F7F4EF">Agendar avaliação</a>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" style="width:44px;height:44px;border-radius:999px;border:1px solid rgba(31,27,23,.15);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer" aria-label="Menu">
+        <span style="width:18px;height:1.5px;background:#1F1B17"></span>
+        <span style="width:18px;height:1.5px;background:#1F1B17"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
+    <nav style="display:flex;flex-direction:column;padding:8px 28px 24px;gap:4px;font-size:17px;font-weight:500;border-top:1px solid rgba(31,27,23,.08)">
+      <a href="#tratamentos" onClick="{{ closeMenu }}" style="padding:12px 0">Tratamentos</a>
+      <a href="#resultados" onClick="{{ closeMenu }}" style="padding:12px 0">Resultados</a>
+      <a href="#sobre" onClick="{{ closeMenu }}" style="padding:12px 0">A Dra.</a>
+      <a href="#clinica" onClick="{{ closeMenu }}" style="padding:12px 0">Clínica</a>
+      <a href="#faq" onClick="{{ closeMenu }}" style="padding:12px 0">Dúvidas</a>
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="margin-top:10px;padding:15px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;text-align:center;font-size:15px;font-weight:600">Agendar pelo WhatsApp</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main id="top">
+
+<sc-if value="{{ heroSplit }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) 28px clamp(56px,8vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,84px);align-items:center">
+  <div style="display:flex;flex-direction:column;gap:30px">
+    <div style="display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">
+      <span style="width:36px;height:1px;background:#8C6A43"></span>Clareamento dental · Aracaju
+    </div>
+    <h1 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(46px,6.6vw,88px);line-height:.98;letter-spacing:-.015em;text-wrap:balance">Um sorriso mais claro, <em style="font-style:italic;color:#8C6A43">sem perder</em> a naturalidade.</h1>
+    <p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#5A534B;max-width:500px;text-wrap:pretty">Protocolos de clareamento personalizados, conduzidos pela Dra. Beatriz Mendes com tecnologia de consultório, controle de sensibilidade e acompanhamento individual do início ao resultado.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:18px 30px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s,transform .2s" style-hover="background:#8C6A43;color:#F7F4EF;transform:translateY(-1px)">Agendar pelo WhatsApp <span style="font-size:18px">→</span></a>
+      <a href="#tratamentos" style="padding:18px 26px;border:1px solid rgba(31,27,23,.2);border-radius:999px;font-size:15px;font-weight:600" style-hover="border-color:#1F1B17">Conhecer tratamentos</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;padding-top:26px;border-top:1px solid rgba(31,27,23,.1)">
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant',serif;font-size:30px;line-height:1">Avaliação</span><span style="font-size:12px;color:#6B635A;letter-spacing:.04em">de cor e esmalte antes de iniciar</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant',serif;font-size:30px;line-height:1">Protocolo</span><span style="font-size:12px;color:#6B635A;letter-spacing:.04em">desenhado para o seu sorriso</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant',serif;font-size:30px;line-height:1">Retorno</span><span style="font-size:12px;color:#6B635A;letter-spacing:.04em">de manutenção incluso</span></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div style="aspect-ratio:4/5;border-radius:220px 220px 20px 20px;overflow:hidden;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:center;justify-content:center;font:500 11px/1.5 'JetBrains Mono',ui-monospace,monospace;color:#8A8076;letter-spacing:.06em;text-align:center;padding:20px">RETRATO DA DRA. BEATRIZ<br>foto vertical, luz natural</div>
+    <div style="position:absolute;left:-18px;bottom:40px;background:#FFFDF9;border-radius:18px;padding:18px 22px;box-shadow:0 20px 50px -20px rgba(31,27,23,.35);display:flex;flex-direction:column;gap:6px;max-width:240px">
+      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8C6A43;font-weight:700">Atendimento exclusivo</span>
+      <span style="font-family:'Cormorant',serif;font-size:22px;line-height:1.15">Uma paciente por vez, com hora marcada.</span>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ heroFull }}" hint-placeholder-val="{{ true }}">
+<section>
+  <div style="position:relative;min-height:calc(100svh - 114px);overflow:hidden;display:flex;align-items:flex-end">
+    <img src="assets/hero.jpg" alt="Sorriso após clareamento dental" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.15) 0%,rgba(20,17,14,.35) 55%,rgba(20,17,14,.82) 100%)"></div>
+    <div style="position:relative;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:28px;max-width:900px;color:#F7F4EF">
+      <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Clareamento dental · Aracaju</div>
+      <h1 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(48px,7.5vw,104px);line-height:.96;letter-spacing:-.015em;text-wrap:balance">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
+      <p style="margin:0;font-size:18px;line-height:1.7;color:#E6DFD4;max-width:560px">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="padding:18px 30px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Agendar pelo WhatsApp →</a>
+        <a href="#tratamentos" style="padding:18px 26px;border:1px solid rgba(247,244,239,.35);color:#F7F4EF;border-radius:999px;font-size:15px;font-weight:600" style-hover="color:#F7F4EF;border-color:#F7F4EF">Conhecer tratamentos</a>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<section id="tratamentos" style="background:#1F1B17;color:#F7F4EF;scroll-margin-top:70px">
+  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
+        <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Tratamentos</span>
+        <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;text-wrap:balance">Cada sorriso pede um caminho diferente.</h2>
+      </div>
+      <p style="margin:0;max-width:380px;color:#BDB4A8;line-height:1.7;font-size:15px">Selecione um tratamento para ver como funciona, quanto tempo leva e para quem é indicado.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="7">
+          <button onClick="{{ t.select }}" style="display:flex;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;border-bottom:1px solid rgba(247,244,239,.12);color:{{ t.color }};text-align:left;cursor:pointer;transition:color .2s,padding .25s;padding-left:{{ t.indent }}">
+            <span style="font:500 11px 'JetBrains Mono',monospace;color:#8A8076;width:24px">{{ t.num }}</span>
+            <span style="flex:1;font-family:'Cormorant',serif;font-size:clamp(22px,2.2vw,28px);line-height:1.15">{{ t.name }}</span>
+            <span style="font-size:18px;opacity:{{ t.arrow }};transition:opacity .2s;color:#D9BF97">→</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="background:#2A251F;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="position:relative;aspect-ratio:16/10;overflow:hidden">
+          <image-slot id="{{ current.slotId }}" shape="rect" fit="cover" placeholder="Foto do tratamento"></image-slot>
+          <span style="position:absolute;bottom:14px;left:14px;padding:6px 13px;border-radius:999px;background:rgba(31,27,23,.75);color:#F7F4EF;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;pointer-events:none">Resultado</span>
+        </div>
+        <div style="padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ current.tags }}" as="tag" hint-placeholder-count="2">
+              <span style="padding:6px 12px;border:1px solid rgba(217,191,151,.35);border-radius:999px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D9BF97">{{ tag }}</span>
+            </sc-for>
+          </div>
+          <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.05">{{ current.name }}</h3>
+          <p style="margin:0;color:#CFC6BA;line-height:1.75;font-size:15px;text-wrap:pretty">{{ current.desc }}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:rgba(247,244,239,.1);border-radius:14px;overflow:hidden">
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Sessões</span><span style="font-size:15px">{{ current.sessions }}</span></div>
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Duração</span><span style="font-size:15px">{{ current.duration }}</span></div>
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Indicado para</span><span style="font-size:15px">{{ current.for }}</span></div>
+          </div>
+          <a href="{{ current.wa }}" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Quero saber sobre este tratamento →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
+      <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Antes e depois</span>
+      <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;text-wrap:balance">Resultados que parecem seus — só que mais luminosos.</h2>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
+        <button onClick="{{ c.select }}" style="padding:11px 18px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-size:13px;font-weight:600;cursor:pointer;transition:all .2s">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div ref="{{ sliderRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" style="position:relative;aspect-ratio:16/8;min-height:280px;border-radius:24px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y">
+    <img src="{{ afterImg }}" alt="Depois" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;clip-path:inset(0 {{ clipRight }} 0 0)"><img src="{{ beforeImg }}" alt="Antes" style="width:100%;height:100%;object-fit:cover"></div>
+    <span style="position:absolute;top:20px;left:20px;padding:7px 14px;border-radius:999px;background:rgba(31,27,23,.82);color:#F7F4EF;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Antes</span>
+    <span style="position:absolute;top:20px;right:20px;padding:7px 14px;border-radius:999px;background:#FFFDF9;color:#1F1B17;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Depois</span>
+    <div style="position:absolute;top:0;bottom:0;left:{{ posPct }};width:2px;margin-left:-1px;background:#FFFDF9;pointer-events:none">
+      <div style="position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:999px;background:#FFFDF9;box-shadow:0 8px 24px rgba(31,27,23,.25);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#1F1B17">‹ ›</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#6B635A">
+    <span>Arraste para comparar · {{ caseNote }}</span>
+    <span>Resultados variam de acordo com cada paciente.</span>
+  </div>
+</section>
+
+<section id="sobre" style="background:#EFEAE2;scroll-margin-top:70px">
+  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+    <div style="aspect-ratio:1/1.1;border-radius:24px;overflow:hidden"><img src="assets/portrait-sobre.jpg" alt="Dra. Beatriz Mendes" style="width:100%;height:100%;object-fit:cover"></div>
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Sobre a Dra.</span>
+      <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02">Dra. Beatriz Mendes</h2>
+      <p style="margin:0;font-family:'Cormorant',serif;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:#5A534B;text-wrap:pretty">“Clarear não é deixar todos os sorrisos iguais. É devolver a cada um a luz que combina com o rosto de quem sorri.”</p>
+      <p style="margin:0;font-size:15px;line-height:1.8;color:#5A534B;text-wrap:pretty">Dra. Beatriz Mendes | Dentista Aracaju | Faceta em resina | Clareamento é dentista em Jardins, Aracaju, com atuação em dentística. Avaliação média de 5.0 no Google, com 5 avaliações de pacientes. O contato pode ser feito por telefone ou WhatsApp diretamente pela página do profissional. Nos comentários publicados neste perfil, os pontos mais citados pelos pacientes são atendimento acolhedor.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;gap:2px;color:#8C6A43;font-size:15px;letter-spacing:2px">★★★★★</div>
+        <span style="font-size:14px;font-weight:600;color:#1F1B17">5.0</span>
+        <span style="font-size:13px;color:#6B635A">· 5 avaliações no Google</span>
+      </div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid rgba(31,27,23,.12)">
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(31,27,23,.12);font-size:14px"><span style="color:#6B635A">Registro</span><span style="font-weight:600">CRO/SE 3730</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(31,27,23,.12);font-size:14px"><span style="color:#6B635A">Formação</span><span style="font-weight:600;text-align:right">Especialização em Dentística</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(31,27,23,.12);font-size:14px"><span style="color:#6B635A">Foco</span><span style="font-weight:600;text-align:right">Clareamento e estética do sorriso</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clinica" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
+      <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Estrutura</span>
+      <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;text-wrap:balance">Um espaço pensado para você relaxar.</h2>
+    </div>
+    <p style="margin:0;max-width:380px;color:#5A534B;line-height:1.7;font-size:15px">Ambiente silencioso, protocolos rigorosos de biossegurança e equipamentos atualizados para clareamento com conforto.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+    <div style="grid-column:span 2;min-height:360px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">RECEPÇÃO</div>
+    <div style="min-height:360px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">CONSULTÓRIO</div>
+    <div style="min-height:260px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">SALA DE CLAREAMENTO</div>
+    <div style="min-height:260px;border-radius:20px;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:flex-end;padding:22px;font:500 11px 'JetBrains Mono',monospace;color:#8A8076;letter-spacing:.06em">ESTERILIZAÇÃO</div>
+    <div style="min-height:260px;border-radius:20px;background:#1F1B17;color:#F7F4EF;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#D9BF97;font-weight:700">Conforto</span>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.5;color:#E6DFD4">
+        <span>Controle de sensibilidade em todas as etapas</span>
+        <span>Estacionamento conveniado</span>
+        <span>Wi-Fi, café e ambiente climatizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1F1B17;color:#F7F4EF">
+  <div style="max-width:1000px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px">
+    <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Depoimentos</span>
+    <div style="display:flex;gap:4px;color:#D9BF97;font-size:16px;letter-spacing:4px">★★★★★</div>
+    <p style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.25;text-wrap:balance;min-height:3.8em">“{{ testi.quote }}”</p>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">{{ testi.name }}</span><span style="font-size:13px;color:#BDB4A8">{{ testi.treat }}</span></div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <button onClick="{{ prevTesti }}" aria-label="Anterior" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(247,244,239,.25);background:transparent;color:#F7F4EF;font-size:18px;cursor:pointer" style-hover="background:#F7F4EF;color:#1F1B17">←</button>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+          <button onClick="{{ d.select }}" aria-label="Depoimento" style="width:{{ d.w }};height:6px;border-radius:999px;border:none;background:{{ d.bg }};cursor:pointer;transition:all .3s;padding:0"></button>
+        </sc-for>
+      </div>
+      <button onClick="{{ nextTesti }}" aria-label="Próximo" style="width:48px;height:48px;border-radius:999px;border:1px solid rgba(247,244,239,.25);background:transparent;color:#F7F4EF;font-size:18px;cursor:pointer" style-hover="background:#F7F4EF;color:#1F1B17">→</button>
+    </div>
+    <a href="{{ reviewsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:1px solid rgba(217,191,151,.45);border-radius:999px;color:#D9BF97;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Ver avaliações no Google →</a>
+  </div>
+</section>
+
+<section style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Convênios e pagamento</span>
+    <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(34px,3.8vw,50px);line-height:1.05;text-wrap:balance">Atendimento particular, com reembolso facilitado.</h2>
+    <p style="margin:0;color:#5A534B;line-height:1.7;font-size:15px">Emitimos toda a documentação para você solicitar reembolso ao seu plano. Parcelamento no cartão e Pix.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:8px">
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Bradesco Saúde (reembolso)</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">SulAmérica Odonto (reembolso)</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Porto Seguro Odonto (reembolso)</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Unimed Odonto (reembolso)</span>
+    <span style="padding:14px 20px;border-radius:999px;font-size:14px;font-weight:600;background:#1F1B17;color:#F7F4EF">Até 10x no cartão</span>
+    <span style="padding:14px 20px;border-radius:999px;font-size:14px;font-weight:600;background:#1F1B17;color:#F7F4EF">Pix</span>
+  </div>
+</section>
+
+<section id="faq" style="background:#EFEAE2;scroll-margin-top:70px">
+  <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,80px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Dúvidas frequentes</span>
+      <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02">Antes de agendar.</h2>
+      <p style="margin:0;color:#5A534B;line-height:1.7;font-size:15px">Não encontrou sua pergunta? <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="color:#8C6A43;font-weight:600;border-bottom:1px solid #8C6A43">Fale com a equipe</a>.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:1px solid rgba(31,27,23,.14)">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid rgba(31,27,23,.14)">
+          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;background:none;border:none;text-align:left;cursor:pointer;color:#1F1B17">
+            <span style="font-family:'Cormorant',serif;font-size:clamp(20px,2vw,25px);line-height:1.25">{{ f.q }}</span>
+            <span style="flex:none;width:34px;height:34px;border-radius:999px;border:1px solid rgba(31,27,23,.2);display:flex;align-items:center;justify-content:center;font-size:18px;transform:rotate({{ f.rot }});transition:transform .3s">+</span>
+          </button>
+          <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows .35s ease">
+            <div style="overflow:hidden"><p style="margin:0 0 24px;color:#5A534B;line-height:1.75;font-size:15px;max-width:600px;text-wrap:pretty">{{ f.a }}</p></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;scroll-margin-top:70px">
+  <div style="background:#1F1B17;color:#F7F4EF;border-radius:28px;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:28px">
+    <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#D9BF97;font-weight:600">Agende sua avaliação</span>
+    <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(34px,3.8vw,52px);line-height:1.04">Três toques e sua mensagem está pronta.</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BDB4A8">Seu nome</span>
+      <input value="{{ formName }}" onInput="{{ setName }}" placeholder="Como podemos te chamar?" style="padding:16px 18px;border-radius:14px;border:1px solid rgba(247,244,239,.18);background:rgba(247,244,239,.05);color:#F7F4EF;font-size:15px;outline:none">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BDB4A8">Interesse</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ interestChips }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.select }}" style="padding:11px 16px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-size:13px;font-weight:600;cursor:pointer;transition:all .2s">{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BDB4A8">Melhor período</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ periodChips }}" as="c" hint-placeholder-count="3">
+          <button onClick="{{ c.select }}" style="padding:11px 16px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-size:13px;font-weight:600;cursor:pointer;transition:all .2s">{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="padding:16px 18px;border-radius:14px;background:rgba(247,244,239,.05);border:1px dashed rgba(247,244,239,.18);font-size:14px;line-height:1.6;color:#CFC6BA">{{ preview }}</div>
+    <a href="{{ waForm }}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:18px 28px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:700" style-hover="background:#D9BF97;color:#1F1B17">Enviar pelo WhatsApp →</a>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div style="flex:1;min-height:340px;border-radius:28px;overflow:hidden;background:#E4DCD0;display:flex">
+      <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}">
+        <iframe title="Mapa" src="{{ mapSrc }}" style="width:100%;min-height:340px;border:0;display:block;filter:grayscale(1) contrast(.95) sepia(.15)" loading="lazy"></iframe>
+      </sc-if>
+      <sc-if value="{{ mapOff }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center">
+          <span style="font-family:'Cormorant',serif;font-size:26px;line-height:1.2">Mapa da clínica</span>
+          <span style="font-size:13px;line-height:1.6;color:#5A534B;max-width:300px">O mapa é fornecido pelo Google e pode usar cookies.</span>
+          <button onClick="{{ loadMap }}" style="padding:13px 22px;border-radius:999px;border:1px solid #1F1B17;background:transparent;color:#1F1B17;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#1F1B17;color:#F7F4EF">Carregar mapa</button>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a href="{{ gmapsDir }}" target="_blank" rel="noopener" style="flex:1;min-width:160px;display:flex;justify-content:center;padding:15px 20px;border-radius:999px;background:#1F1B17;color:#F7F4EF;font-size:14px;font-weight:600" style-hover="background:#8C6A43;color:#F7F4EF">Como chegar · Google Maps</a>
+      <a href="{{ wazeDir }}" target="_blank" rel="noopener" style="flex:1;min-width:160px;display:flex;justify-content:center;padding:15px 20px;border-radius:999px;border:1px solid rgba(31,27,23,.2);color:#1F1B17;font-size:14px;font-weight:600" style-hover="border-color:#1F1B17;color:#1F1B17">Abrir no Waze</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:4px 4px 0">
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Endereço</span><span style="font-size:15px;line-height:1.6">Centro Médico Jardins, Clínica Dandelion<br>Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503<br>Jardins, Aracaju/SE, 49026-010</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Telefone</span><span style="font-size:15px;line-height:1.6">(79) 99112-5858</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Horários</span><span style="font-size:15px;line-height:1.6">Segunda a sexta · 09:00–18:00 (com hora marcada)<br>Sábado e domingo · fechado</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid rgba(31,27,23,.1)">
+  <div style="max-width:1240px;margin:0 auto;padding:36px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:#6B635A">
+    <div style="display:flex;flex-direction:column;line-height:1"><span style="font-family:'Cormorant',serif;font-size:22px;color:#1F1B17">Beatriz Mendes</span><span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-top:5px">Odontologia Estética</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span>Responsável técnica: Dra. Beatriz Mendes · CRO/SE 3730</span>
+      <span>Seg a sex · 09:00–18:00 (com hora marcada) · Sáb e dom fechado</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <a href="{{ instagramUrl }}" target="_blank" rel="noopener" style="color:#6B635A">Instagram</a>
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="color:#6B635A">WhatsApp</a>
+      <button onClick="{{ openPrivacy }}" style="background:none;border:none;padding:0;color:#6B635A;font-size:13px;cursor:pointer;text-decoration:underline">Política de privacidade</button>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ showFloat }}" hint-placeholder-val="{{ false }}">
+  <a href="{{ waGeneric }}" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px -10px rgba(31,27,23,.5);animation:waPulse 2.6s infinite" style-hover="background:#8C6A43;color:#F7F4EF">
+    <span style="width:10px;height:10px;border-radius:999px;background:#6FCF97"></span>Fale conosco
+  </a>
+</sc-if>
+
+<sc-if value="{{ showBanner }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:760px;margin:0 auto;background:#FFFDF9;border:1px solid rgba(31,27,23,.12);border-radius:20px;box-shadow:0 20px 50px -20px rgba(31,27,23,.4);padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+    <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.6;color:#3A342E">Usamos cookies para medir visitas e melhorar sua experiência, conforme a LGPD. <button onClick="{{ openPrivacy }}" style="background:none;border:none;padding:0;color:#8C6A43;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline">Saiba mais</button></p>
+    <div style="display:flex;gap:10px">
+      <button onClick="{{ rejectCookies }}" style="padding:12px 18px;border-radius:999px;border:1px solid rgba(31,27,23,.2);background:transparent;color:#1F1B17;font-size:14px;font-weight:600;cursor:pointer">Recusar</button>
+      <button onClick="{{ acceptCookies }}" style="padding:12px 20px;border-radius:999px;border:none;background:#1F1B17;color:#F7F4EF;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#8C6A43">Aceitar</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ privacyOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePrivacy }}" style="position:fixed;inset:0;z-index:80;background:rgba(20,17,14,.55);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div onClick="{{ stop }}" role="dialog" aria-label="Política de privacidade" style="background:#F7F4EF;border-radius:24px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:16px;color:#3A342E;font-size:14px;line-height:1.7">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+        <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:34px;line-height:1.1;color:#1F1B17">Política de privacidade</h2>
+        <button onClick="{{ closePrivacy }}" aria-label="Fechar" style="flex:none;width:40px;height:40px;border-radius:999px;border:1px solid rgba(31,27,23,.2);background:transparent;font-size:18px;cursor:pointer">×</button>
+      </div>
+      <p style="margin:0">Este site pertence à Dra. Beatriz Mendes (CRO/SE 3730), responsável pelo tratamento dos dados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
+      <p style="margin:0"><strong>Dados coletados.</strong> O site não armazena formulários. Ao clicar em "WhatsApp", você é direcionado ao aplicativo e os dados que enviar (nome, mensagem, telefone) são usados apenas para agendamento e atendimento.</p>
+      <p style="margin:0"><strong>Cookies.</strong> Com o seu consentimento, usamos ferramentas de medição (Google Analytics e Meta Pixel) para entender visitas e cliques. O mapa do Google só é carregado quando você autoriza. Você pode recusar sem prejuízo ao uso do site.</p>
+      <p style="margin:0"><strong>Seus direitos.</strong> Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp da clínica.</p>
+      <button onClick="{{ resetConsent }}" style="align-self:flex-start;padding:12px 18px;border-radius:999px;border:1px solid rgba(31,27,23,.2);background:transparent;color:#1F1B17;font-size:13px;font-weight:600;cursor:pointer">Alterar preferências de cookies</button>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5579991125858&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;address&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Centro Médico Jardins, Av. Ministro Geraldo Barreto Sobral, 3131, Aracaju, SE, 49026-010&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleReviewsUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleAnalyticsId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;metaPixelId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;split&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'split'|'fullbleed'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;floatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false };
+  sliderRef = React.createRef();
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ mobile: window.innerWidth < 1080 });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.timer = setInterval(() => this.setState(s => ({ ti: (s.ti + 1) % 5 })), 7000);
+    let c = null; try { c = localStorage.getItem('bm_consent'); } catch (e) {}
+    this.setState({ consent: c || 'pending' });
+    if (c === 'accepted') this.loadTracking();
+    this.onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+      if (!a) return;
+      if (window.gtag) window.gtag('event', 'whatsapp_click', { link_url: a.href });
+      if (window.fbq) window.fbq('track', 'Contact');
+    };
+    document.addEventListener('click', this.onClick);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
+
+  loadTracking() {
+    if (this.tracked) return; this.tracked = true;
+    const ga = (this.props.googleAnalyticsId ?? '').trim();
+    const px = (this.props.metaPixelId ?? '').trim();
+    if (ga) {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date()); window.gtag('config', ga);
+    }
+    if (px) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', px); window.fbq('track', 'PageView');
+    }
+  }
+  setConsent(v) {
+    try { if (v) localStorage.setItem('bm_consent', v); else localStorage.removeItem('bm_consent'); } catch (e) {}
+    this.setState({ consent: v || 'pending', mapOn: v === 'accepted' ? true : this.state.mapOn, privacy: false });
+    if (v === 'accepted') this.loadTracking();
+  }
+
+  wa(msg) {
+    const n = (this.props.whatsapp ?? '5579999999999').replace(/\D/g, '');
+    return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+  }
+  setPos(e) {
+    const r = this.sliderRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const p = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    this.setState({ pos: p });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const T = [
+      { name: 'Facetas em resina', slotId: 'treat-1', tags: ['Mais procurado', 'Estética'], desc: 'Camadas de resina composta aplicadas diretamente sobre os dentes para corrigir forma, tamanho e cor, redesenhando o sorriso com naturalidade e sem desgaste excessivo do esmalte.', sessions: '1 a 2', duration: '≈ 2h por arcada', for: 'Harmonização do sorriso' },
+      { name: 'Clareamento dental', slotId: 'treat-2', tags: ['Resultado rápido'], desc: 'Protocolo de clareamento em consultório ou supervisionado em casa, com controle de sensibilidade, para um sorriso mais claro sem perder a naturalidade.', sessions: '1 a 3', duration: '≈ 1h30 por sessão', for: 'Dentes amarelados ou manchados' },
+      { name: 'Fechamento de diastema', slotId: 'treat-3', tags: ['Técnica específica'], desc: 'Fechamento do espaço entre os dentes com resina composta, de forma conservadora e com resultado natural, sem necessidade de aparelho.', sessions: '1', duration: '≈ 1h', for: 'Espaço entre os dentes' },
+      { name: 'Restauração em resina', slotId: 'treat-4', tags: ['Preventivo'], desc: 'Restauração de dentes com cárie, fratura ou desgaste, devolvendo função e estética com resina composta na cor do dente.', sessions: '1', duration: 'Variável', for: 'Dentes fraturados ou com cárie' },
+      { name: 'Restauração indireta em resina', slotId: 'treat-5', tags: ['Alta durabilidade'], desc: 'Restauração confeccionada em laboratório a partir de moldagem, indicada para desgastes maiores, com mais resistência e ajuste de cor.', sessions: '2', duration: '2 sessões', for: 'Desgastes mais extensos' },
+      { name: 'Coroa e bloco', slotId: 'treat-6', tags: ['Reconstrução'], desc: 'Reconstrução de dentes muito comprometidos com bloco de preenchimento e coroa protética, recuperando resistência e função de mastigação.', sessions: '2 a 3', duration: 'Variável', for: 'Dentes muito comprometidos' },
+      { name: 'Limpeza e profilaxia', slotId: 'treat-7', tags: ['Manutenção'], desc: 'Remoção de tártaro e manchas superficiais de café, vinho e chá. Etapa essencial antes de qualquer tratamento estético e para prolongar resultados.', sessions: '1', duration: '≈ 50 min', for: 'Todos os pacientes' }
+    ];
+    const cur = T[s.t];
+    const cases = [
+      { label: 'Caso 1', note: 'Fechamento de espaço entre os dentes', before: 'assets/case1-before.jpg', after: 'assets/case1-after.jpg' },
+      { label: 'Caso 2', note: 'Restauração estética do sorriso', before: 'assets/case2-before.jpg', after: 'assets/case2-after.jpg' }
+    ];
+    const testis = [
+      { quote: 'Atendimento super humanizado!! Tinha medo de dentista até ser atendida por ela, além de sanar todas as minhas dúvidas deixou o meu sorriso muito mais bonito.', name: 'Gabriella Teixeira', treat: 'Paciente' },
+      { quote: 'Excelente atendimento, estava muito triste com a cor dos meus dentes. Mas depois do tratamento fiquei muito feliz. Não paro de sorrir!', name: 'Stephanny Araújo', treat: 'Paciente' },
+      { quote: 'Recomendo demais fazer o clareamento e facetas com a Dra Beatriz! A dra é pontual e competente. Meus dentes ficaram do jeito que sempre sonhei.', name: 'Gabriela Macedo Oliveira', treat: 'Paciente' },
+      { quote: 'Atendimento maravilhoso, super atenciosa, cuidadosa e profissional excelente! Amei muito o resultado, voltarei SEMPRE.', name: 'Leonardo Nunes', treat: 'Paciente' },
+      { quote: 'Profissional excelente. Muito atenciosa, meu procedimento ficou ótimo. Recomendo a todos.', name: 'Ezequiel Barbosa', treat: 'Paciente' }
+    ];
+    const F = [
+      { q: 'O clareamento deixa os dentes sensíveis?', a: 'Pode haver sensibilidade leve e passageira. Usamos dessensibilizantes antes e depois de cada sessão e ajustamos o protocolo ao seu caso para minimizar qualquer desconforto.' },
+      { q: 'O clareamento desgasta ou enfraquece o esmalte?', a: 'Não. Quando indicado e acompanhado por uma dentista, o clareamento não desgasta o esmalte. Por isso a avaliação prévia é indispensável.' },
+      { q: 'Quanto tempo dura o resultado?', a: 'Em média de 1 a 3 anos, dependendo de hábitos como café, vinho e tabaco. Com as manutenções, o resultado se prolonga bastante.' },
+      { q: 'Quem tem restaurações ou lentes pode clarear?', a: 'Restaurações, coroas e lentes não mudam de cor. Na avaliação planejamos se será necessário substituí-las após o clareamento para manter a harmonia.' },
+      { q: 'Preciso fazer limpeza antes?', a: 'Sim, a limpeza prepara os dentes e potencializa o resultado. Ela pode ser feita no mesmo dia da avaliação.' },
+      { q: 'Como funciona o reembolso do plano?', a: 'Entregamos nota fiscal e relatório clínico detalhado para você solicitar o reembolso diretamente ao seu plano odontológico.' }
+    ];
+    const interests = ['Clareamento', 'Avaliação', 'Limpeza', 'Manutenção'];
+    const periods = ['Manhã', 'Tarde', 'Qualquer horário'];
+    const chip = (on) => on ? { bg: '#F7F4EF', color: '#1F1B17', border: '#F7F4EF' } : { bg: 'transparent', color: '#E6DFD4', border: 'rgba(247,244,239,.22)' };
+    const nm = s.name.trim();
+    const msg = `Olá, Dra. Beatriz! ${nm ? 'Meu nome é ' + nm + '. ' : ''}Tenho interesse em ${interests[s.interest].toLowerCase()} e ${s.period === 2 ? 'tenho disponibilidade em qualquer horário' : 'prefiro atendimento no período da ' + periods[s.period].toLowerCase()}.`;
+    const heroVariant = this.props.heroVariant ?? 'fullbleed';
+    const addr = (this.props.address ?? 'Centro Médico Jardins, Av. Ministro Geraldo Barreto Sobral, 3131, Aracaju, SE, 49026-010').trim();
+    const ea = encodeURIComponent(addr);
+    const mapOn = s.consent === 'accepted' || s.mapOn;
+    const showBanner = s.consent === 'pending';
+
+    return {
+      isDesktop: !s.mobile, isMobile: s.mobile, menuVisible: s.mobile && s.menu,
+      toggleMenu: () => this.setState(p => ({ menu: !p.menu })), closeMenu: () => this.setState({ menu: false }),
+      heroSplit: heroVariant === 'split', heroFull: heroVariant === 'fullbleed',
+      showFloat: (this.props.floatingWhatsApp ?? true) && !showBanner && s.consent !== null,
+      mapOn, mapOff: !mapOn, loadMap: () => this.setState({ mapOn: true }),
+      mapSrc: 'https://www.google.com/maps?q=' + ea + '&z=15&output=embed',
+      gmapsDir: 'https://www.google.com/maps/dir/?api=1&destination=' + ea,
+      wazeDir: 'https://waze.com/ul?q=' + ea + '&navigate=yes',
+      reviewsUrl: (this.props.googleReviewsUrl ?? '').trim() || 'https://www.google.com/search?q=' + encodeURIComponent('Dra. Beatriz Mendes dentista Aracaju avaliações'),
+      instagramUrl: (this.props.instagram ?? '').trim() || 'https://www.instagram.com/',
+      showBanner, privacyOpen: s.privacy,
+      openPrivacy: () => this.setState({ privacy: true }), closePrivacy: () => this.setState({ privacy: false }), stop: (e) => e.stopPropagation(),
+      acceptCookies: () => this.setConsent('accepted'), rejectCookies: () => this.setConsent('rejected'), resetConsent: () => this.setConsent(null),
+      waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
+      treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, select: () => this.setState({ t: i }) })),
+      current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
+      cases: cases.map((c, i) => ({ label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
+      caseNote: cases[s.caseIdx].note,
+      beforeImg: cases[s.caseIdx].before, afterImg: cases[s.caseIdx].after,
+      sliderRef: this.sliderRef, posPct: s.pos + '%', clipRight: (100 - s.pos) + '%',
+      onDown: (e) => { e.currentTarget.setPointerCapture?.(e.pointerId); this.setState({ drag: true }); this.setPos(e); },
+      onMove: (e) => { if (this.state.drag) this.setPos(e); },
+      onUp: () => this.setState({ drag: false }),
+      testi: testis[s.ti],
+      dots: testis.map((_, i) => ({ w: i === s.ti ? '28px' : '6px', bg: i === s.ti ? '#D9BF97' : 'rgba(247,244,239,.3)', select: () => { clearInterval(this.timer); this.setState({ ti: i }); } })),
+      prevTesti: () => { clearInterval(this.timer); this.setState(p => ({ ti: (p.ti + 4) % 5 })); },
+      nextTesti: () => { clearInterval(this.timer); this.setState(p => ({ ti: (p.ti + 1) % 5 })); },
+      faqs: F.map((f, i) => ({ ...f, rot: i === s.faq ? '45deg' : '0deg', rows: i === s.faq ? '1fr' : '0fr', toggle: () => this.setState(p => ({ faq: p.faq === i ? -1 : i })) })),
+      formName: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      interestChips: interests.map((l, i) => ({ label: l, ...chip(i === s.interest), select: () => this.setState({ interest: i }) })),
+      periodChips: periods.map((l, i) => ({ label: l, ...chip(i === s.period), select: () => this.setState({ period: i }) })),
+      preview: msg, waForm: this.wa(msg)
+    };
+  }
+}
+</script>
+</body>
+</html>
