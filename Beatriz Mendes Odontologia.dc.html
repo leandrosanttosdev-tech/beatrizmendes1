@@ -540,10 +540,29 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5579991125858&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;address&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503, Jardins, Aracaju, SE, 49026-010&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.instagram.com/beatrizmendessdentista/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleReviewsUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleAnalyticsId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;metaPixelId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;split&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'split'|'fullbleed'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;floatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
 class Component extends DCLogic {
-  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false, fab: false, atTop: true };
+  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false, fab: false, atTop: true, caseOk: [true, true, false, false, false] };
   sliderRef = React.createRef();
+  // Casos do antes e depois. Os casos 3 a 5 só aparecem quando as duas fotos existirem em assets/
+  // (caseN-before.jpg e caseN-after.jpg), para o site nunca mostrar imagem quebrada.
+  cases = [
+    { label: 'Caso 1', note: 'Fechamento de espaço entre os dentes', before: 'assets/case1-before.jpg', after: 'assets/case1-after.jpg' },
+    { label: 'Caso 2', note: 'Restauração estética do sorriso', before: 'assets/case2-before.jpg', after: 'assets/case2-after.jpg' },
+    { label: 'Caso 3', note: 'Estética do sorriso', before: 'assets/case3-before.jpg', after: 'assets/case3-after.jpg' },
+    { label: 'Caso 4', note: 'Estética do sorriso', before: 'assets/case4-before.jpg', after: 'assets/case4-after.jpg' },
+    { label: 'Caso 5', note: 'Estética do sorriso', before: 'assets/case5-before.jpg', after: 'assets/case5-after.jpg' }
+  ];
+  checkCases() {
+    const load = (src) => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
+    this.cases.forEach((c, i) => {
+      if (i < 2) return;
+      Promise.all([load(c.before), load(c.after)]).then(([a, b]) => {
+        if (a && b) this.setState(s => { const ok = s.caseOk.slice(); ok[i] = true; return { caseOk: ok }; });
+      });
+    });
+  }
 
   componentDidMount() {
+    this.checkCases();
     this.onResize = () => this.setState(s => {
       const mobile = window.innerWidth < 1080;
       return { mobile, menu: mobile ? s.menu : false };
@@ -624,10 +643,7 @@ class Component extends DCLogic {
       { name: 'Limpeza e profilaxia', slotId: 'treat-7', tags: ['Manutenção'], desc: 'Remoção de tártaro e manchas superficiais de café, vinho e chá. Etapa essencial antes de qualquer tratamento estético e para prolongar resultados.', sessions: '1', duration: '≈ 50 min', for: 'Todos os pacientes' }
     ];
     const cur = T[s.t];
-    const cases = [
-      { label: 'Caso 1', note: 'Fechamento de espaço entre os dentes', before: 'assets/case1-before.jpg', after: 'assets/case1-after.jpg' },
-      { label: 'Caso 2', note: 'Restauração estética do sorriso', before: 'assets/case2-before.jpg', after: 'assets/case2-after.jpg' }
-    ];
+    const cases = this.cases;
     const testis = [
       { quote: 'Atendimento super humanizado!! Tinha medo de dentista até ser atendida por ela, além de sanar todas as minhas dúvidas deixou o meu sorriso muito mais bonito.', name: 'Gabriella Teixeira', treat: 'Paciente' },
       { quote: 'Excelente atendimento, estava muito triste com a cor dos meus dentes. Mas depois do tratamento fiquei muito feliz. Não paro de sorrir!', name: 'Stephanny Araújo', treat: 'Paciente' },
@@ -674,7 +690,7 @@ class Component extends DCLogic {
       waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
       treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, cls: i === s.t ? 'is-active' : '', selected: i === s.t ? 'true' : 'false', select: () => this.setState({ t: i }) })),
       current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
-      cases: cases.map((c, i) => ({ label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
+      cases: cases.map((c, i) => ({ i, label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })).filter(c => s.caseOk[c.i]),
       caseNote: cases[s.caseIdx].note,
       beforeImg: cases[s.caseIdx].before, afterImg: cases[s.caseIdx].after,
       sliderRef: this.sliderRef, posPct: s.pos + '%', clipRight: (100 - s.pos) + '%',
