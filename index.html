@@ -66,16 +66,21 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
-/* Computador/notebook: foto em tela cheia, deslocada 12% para a direita para o rosto ficar livre;
-   o texto fica à esquerda sobre um degradê escuro que também esconde a borda da foto */
+/* Computador/notebook: foto completa da Dra. na altura toda da primeira tela, à direita;
+   a borda esquerda da foto se funde no fundo escuro e o texto fica à esquerda, fora da foto */
 @media (min-width:1000px){
   .bm-hero-full{background:#1F1B17;align-items:center!important}
-  .bm-hero-full>img{transform:translateX(12%);object-position:center 20%!important}
-  .bm-hero-shade{background:linear-gradient(90deg,#1F1B17 0%,#1F1B17 12%,rgba(31,27,23,.78) 22%,rgba(31,27,23,.5) 36%,rgba(31,27,23,0) 50%),linear-gradient(0deg,rgba(20,17,14,.35) 0%,rgba(20,17,14,0) 22%)}
+  .bm-hero-full>img{left:auto!important;right:0!important;width:auto!important;max-width:62%;height:100%!important;aspect-ratio:1167/1600;object-position:center top!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+  .bm-hero-shade{background:linear-gradient(0deg,rgba(20,17,14,.25) 0%,rgba(20,17,14,0) 18%)}
   .bm-hero-text{max-width:min(560px,42vw)!important}
   .bm-hero-h1{font-size:clamp(52px,5.4vw,88px)!important}
 }
 @media (max-width:999px){
+  /* Celular/tablet: foto completa em cima (sem cortes) e texto abaixo, fora da foto */
+  .bm-hero-full{display:block!important;min-height:0!important;background:#1F1B17}
+  .bm-hero-full>img{position:relative!important;inset:auto!important;display:block;width:auto!important;height:auto!important;max-width:100%;max-height:70svh;aspect-ratio:1167/1600;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+  .bm-hero-shade{display:none}
+  .bm-hero-inner{margin-top:-8px;padding-top:0}
   .bm-treat-grid{grid-template-columns:minmax(0,1fr)}
   .bm-treat-list{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:0 28px 6px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
   .bm-treat-list::-webkit-scrollbar{display:none}
@@ -89,12 +94,11 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   .bm-portrait{aspect-ratio:4/3!important}
   .bm-portrait img{object-position:center 20%}
 }
+@media (min-width:601px) and (max-width:999px){
+  .bm-hero-full>img{margin-top:28px!important;border-radius:24px 24px 0 0}
+}
 @media (max-width:600px){
-  /* Celular: foto em cima (rosto livre) e texto abaixo, em vez de texto sobre o rosto */
-  .bm-hero-full{display:block!important;min-height:0!important;background:#1F1B17}
-  .bm-hero-full>img{position:relative!important;inset:auto!important;display:block;height:clamp(300px,52svh,520px)!important;object-position:center 20%!important}
-  .bm-hero-shade{inset:auto 0 auto 0!important;top:calc(clamp(300px,52svh,520px) - 150px)!important;height:150px;background:linear-gradient(180deg,rgba(31,27,23,0) 0%,rgba(31,27,23,.75) 60%,#1F1B17 100%)}
-  .bm-hero-inner{margin-top:-52px;padding:0 20px 36px}
+  .bm-hero-inner{padding:0 20px 36px}
   .bm-hero-inner .bm-btn{flex:1 1 100%;text-align:center}
   .bm-wrap{padding-left:20px!important;padding-right:20px!important}
   .bm-treat-list{margin:0 -20px;padding:0 20px 6px;scroll-padding-inline:20px}
