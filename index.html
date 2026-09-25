@@ -43,11 +43,42 @@ input,button{font-family:inherit}
 html,body{overflow-x:clip}
 a:focus-visible,button:focus-visible{outline:2px solid #8C6A43;outline-offset:3px}
 input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217,191,151,.25)}
-/* Hero: conteúdo alinhado ao container de 1240px usado no resto do site */
-.bm-hero-inner{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,84px) 28px}
-.bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.15) 0%,rgba(20,17,14,.35) 55%,rgba(20,17,14,.82) 100%)}
-/* Fundo do hero: a própria foto ampliada, desfocada e escurecida, preenchendo a tela inteira */
-.bm-hero-bg{position:absolute;inset:-60px;background:#1F1B17 url(assets/hero.jpg) center 30%/cover no-repeat;filter:blur(32px) brightness(.42) saturate(1.1)}
+/* O runtime fixa height:100% no container raiz; com isso o header sticky só "grudava" na primeira tela */
+#dc-root,#dc-root>.sc-host{height:auto!important;min-height:100%}
+/* Header: transparente sobre a foto enquanto a página está no topo; volta ao claro ao rolar */
+.bm-header{transition:background-color .35s,border-color .35s,backdrop-filter .35s}
+.bm-header.is-top{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important}
+.bm-header.is-top a,.bm-header.is-top a span{color:#F7F4EF!important}
+.bm-header.is-top a span+span{color:rgba(247,244,239,.72)!important}
+.bm-header.is-top .bm-hdr-cta{background:#F7F4EF!important;color:#1F1B17!important}
+.bm-header.is-top button[aria-expanded]{border-color:rgba(247,244,239,.45)!important}
+.bm-header.is-top button[aria-expanded] span{background:#F7F4EF!important}
+/* Hero: a foto da Dra. ocupa 100% da largura e da altura da primeira tela (o header fica por cima) */
+.bm-hero-full{position:relative;min-height:100vh;min-height:100svh;margin-top:-81px;overflow:hidden;display:flex;align-items:flex-end;background:#1F1B17}
+.bm-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 26%}
+.bm-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.5) 0%,rgba(20,17,14,0) 16%,rgba(20,17,14,0) 44%,rgba(20,17,14,.55) 64%,rgba(20,17,14,.88) 100%)}
+.bm-hero-inner{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:120px 28px clamp(40px,6vh,72px)}
+.bm-hero-text{display:flex;flex-direction:column;gap:22px;max-width:620px;color:#F7F4EF}
+.bm-hero-eyebrow{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#E9D5B3;font-weight:600}
+.bm-hero-eyebrow span{flex:none;width:32px;height:1px;background:#D9BF97}
+.bm-hero-h1{margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 30px rgba(20,17,14,.3)}
+.bm-hero-h1 em{font-style:italic;color:#D9BF97}
+.bm-hero-lead{margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:#EDE6DB;max-width:500px;text-wrap:pretty}
+.bm-hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.bm-btn-primary{padding:17px 28px;background:#F7F4EF;color:#1F1B17!important;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s}
+.bm-btn-primary:hover{background:#D9BF97}
+.bm-btn-ghost{padding:17px 26px;border:1px solid rgba(247,244,239,.42);background:rgba(20,17,14,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#F7F4EF!important;border-radius:999px;font-size:15px;font-weight:600;transition:border-color .2s,background .2s}
+.bm-btn-ghost:hover{border-color:#F7F4EF;background:rgba(20,17,14,.32)}
+.bm-hero-cred{font-size:12px;letter-spacing:.08em;color:rgba(247,244,239,.72);padding-top:18px;border-top:1px solid rgba(247,244,239,.2);max-width:360px}
+/* Computador/notebook (e tablet deitado): foto levemente ampliada para a Dra. ficar à direita, texto à esquerda */
+@media (min-width:1000px),(min-width:700px) and (orientation:landscape){
+  .bm-hero-full{align-items:center}
+  .bm-hero-img{width:105%;max-width:none;object-position:center 19%}
+  .bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 18%),linear-gradient(90deg,rgba(20,17,14,.78) 0%,rgba(20,17,14,.5) 26%,rgba(20,17,14,.14) 42%,rgba(20,17,14,0) 54%)}
+  .bm-hero-inner{max-width:none;padding:112px 28px 72px clamp(28px,6vw,140px)}
+  .bm-hero-text{max-width:min(520px,calc(37vw - clamp(28px,6vw,140px)))}
+  .bm-hero-h1{font-size:clamp(42px,4.3vw,64px)}
+}
 /* Tratamentos */
 .bm-treat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .bm-treat-list{display:flex;flex-direction:column;min-width:0}
@@ -68,22 +99,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
-/* Computador/notebook: foto completa da Dra. na altura toda da primeira tela, à direita;
-   a borda esquerda da foto se funde no fundo escuro e o texto fica à esquerda, fora da foto */
-@media (min-width:1000px){
-  .bm-hero-full{background:#1F1B17;align-items:center!important}
-  .bm-hero-full>img{top:44px!important;bottom:auto!important;left:auto!important;right:max(28px,calc((100% - 1240px) / 2 + 28px))!important;width:auto!important;height:calc(100% - 88px)!important;max-width:52%;aspect-ratio:1167/1600;border-radius:24px;box-shadow:0 30px 80px -24px rgba(0,0,0,.65)}
-  .bm-hero-shade{background:linear-gradient(90deg,rgba(20,17,14,.55) 0%,rgba(20,17,14,.2) 55%,rgba(20,17,14,0) 100%)}
-  .bm-hero-text{max-width:min(480px,40vw)!important}
-  .bm-hero-h1{font-size:clamp(48px,5vw,76px)!important}
-}
 @media (max-width:999px){
-  /* Celular/tablet: foto completa em cima (sem cortes) e texto abaixo, fora da foto */
-  .bm-hero-full{display:block!important;min-height:0!important;background:#1F1B17}
-  .bm-hero-full>img{position:relative!important;inset:auto!important;display:block;width:auto!important;height:auto!important;max-width:100%;max-height:70svh;aspect-ratio:1167/1600;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
-  .bm-hero-shade{display:none}
-  .bm-hero-bg{filter:blur(32px) brightness(.3) saturate(1.1)}
-  .bm-hero-inner{margin-top:-8px;padding-top:0}
   .bm-treat-grid{grid-template-columns:minmax(0,1fr)}
   .bm-treat-list{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:0 28px 6px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
   .bm-treat-list::-webkit-scrollbar{display:none}
@@ -97,12 +113,15 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   .bm-portrait{aspect-ratio:4/3!important}
   .bm-portrait img{object-position:center 20%}
 }
-@media (min-width:601px) and (max-width:999px){
-  .bm-hero-full>img{margin-top:28px!important;border-radius:24px 24px 0 0}
-}
 @media (max-width:600px){
-  .bm-hero-inner{padding:0 20px 36px}
-  .bm-hero-inner .bm-btn{flex:1 1 100%;text-align:center}
+  /* Hero no celular: rosto no terço superior, texto compacto na base sobre o degradê */
+  .bm-hero-img{object-position:47% 20%}
+  .bm-hero-inner{padding:0 20px calc(28px + env(safe-area-inset-bottom,0px))}
+  .bm-hero-text{gap:16px}
+  .bm-hero-h1{font-size:clamp(36px,10.5vw,46px)}
+  .bm-hero-lead{font-size:15px}
+  .bm-hero-ctas .bm-btn{flex:1 1 100%;text-align:center}
+  .bm-btn-ghost,.bm-hero-cred{display:none}
   .bm-wrap{padding-left:20px!important;padding-right:20px!important}
   .bm-treat-list{margin:0 -20px;padding:0 20px 6px;scroll-padding-inline:20px}
   .bm-map-btns>a{flex-basis:100%!important}
@@ -116,11 +135,13 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   .bm-testi-quote{font-size:26px!important;min-height:0!important}
   .bm-float{right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:13px 18px 13px 15px!important}
 }
+@media (max-width:600px) and (max-height:740px){.bm-hero-lead{display:none}}
+@media (max-width:360px){.bm-hero-eyebrow{letter-spacing:.2em;gap:10px}.bm-hero-eyebrow span{width:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </helmet>
 
-<header style="position:sticky;top:0;z-index:50;background:rgba(247,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,27,23,.08)">
+<header class="bm-header {{ headerCls }}" style="position:sticky;top:0;z-index:50;background:rgba(247,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,27,23,.08)">
   <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
     <a href="#top" style="display:flex;flex-direction:column;line-height:1">
       <span style="font-family:'Cormorant',serif;font-size:26px;font-weight:500;letter-spacing:.01em">Beatriz Mendes</span>
@@ -135,7 +156,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
         <a href="#faq">Dúvidas</a>
         <a href="#contato">Contato</a>
       </nav>
-      <a href="{{ waGeneric }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s" style-hover="background:#8C6A43;color:#F7F4EF">Agendar avaliação</a>
+      <a class="bm-hdr-cta" href="{{ waGeneric }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s" style-hover="background:#8C6A43;color:#F7F4EF">Agendar avaliação</a>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <button onClick="{{ toggleMenu }}" style="position:relative;flex:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(31,27,23,.15);background:transparent;cursor:pointer" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}">
@@ -189,19 +210,19 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 
 <sc-if value="{{ heroFull }}" hint-placeholder-val="{{ true }}">
 <section>
-  <div class="bm-hero-full" style="position:relative;min-height:calc(100svh - 81px);overflow:hidden;display:flex;align-items:flex-end">
-    <div class="bm-hero-bg" aria-hidden="true"></div>
-    <img src="assets/hero.jpg" alt="Dra. Beatriz Mendes em seu consultório" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
-    <div class="bm-hero-shade" style="position:absolute;inset:0"></div>
+  <div class="bm-hero-full">
+    <img class="bm-hero-img" src="assets/hero.jpg" alt="Dra. Beatriz Mendes em seu consultório" fetchpriority="high">
+    <div class="bm-hero-shade" aria-hidden="true"></div>
     <div class="bm-hero-inner">
-     <div class="bm-hero-text" style="display:flex;flex-direction:column;gap:clamp(20px,3vw,28px);max-width:860px;color:#F7F4EF">
-      <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#E9D5B3;font-weight:600;text-shadow:0 1px 12px rgba(20,17,14,.6)">Clareamento dental · Aracaju</div>
-      <h1 class="bm-hero-h1" style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(42px,7.5vw,104px);line-height:.98;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 24px rgba(20,17,14,.35)">Um sorriso mais claro, <em style="color:#D9BF97">sem perder</em> a naturalidade.</h1>
-      <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#E6DFD4;max-width:560px;text-wrap:pretty">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="bm-btn" href="{{ waGeneric }}" target="_blank" rel="noopener" style="padding:18px 30px;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:15px;font-weight:600;transition:background .2s" style-hover="background:#D9BF97;color:#1F1B17">Agendar pelo WhatsApp →</a>
-        <a class="bm-btn" href="#tratamentos" style="padding:18px 26px;border:1px solid rgba(247,244,239,.35);color:#F7F4EF;border-radius:999px;font-size:15px;font-weight:600;transition:border-color .2s" style-hover="color:#F7F4EF;border-color:#F7F4EF">Conhecer tratamentos</a>
+     <div class="bm-hero-text">
+      <div class="bm-hero-eyebrow"><span aria-hidden="true"></span>Clareamento dental · Aracaju</div>
+      <h1 class="bm-hero-h1">Um sorriso mais claro, <em>sem perder</em> a naturalidade.</h1>
+      <p class="bm-hero-lead">Protocolos de clareamento personalizados com a Dra. Beatriz Mendes — tecnologia de consultório, conforto e acompanhamento individual.</p>
+      <div class="bm-hero-ctas">
+        <a class="bm-btn bm-btn-primary" href="{{ waGeneric }}" target="_blank" rel="noopener">Agendar pelo WhatsApp →</a>
+        <a class="bm-btn bm-btn-ghost" href="#tratamentos">Conhecer tratamentos</a>
       </div>
+      <div class="bm-hero-cred">Dra. Beatriz Mendes · CRO/SE 3730</div>
      </div>
     </div>
   </div>
@@ -519,7 +540,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5579991125858&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;address&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503, Jardins, Aracaju, SE, 49026-010&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.instagram.com/beatrizmendessdentista/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleReviewsUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contato&quot;},&quot;googleAnalyticsId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;metaPixelId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Métricas&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;split&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'split'|'fullbleed'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;floatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
 class Component extends DCLogic {
-  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false, fab: false };
+  state = { t: 0, caseIdx: 0, pos: 50, drag: false, ti: 0, faq: 0, name: '', interest: 0, period: 0, mobile: false, menu: false, consent: null, privacy: false, mapOn: false, fab: false, atTop: true };
   sliderRef = React.createRef();
 
   componentDidMount() {
@@ -534,7 +555,8 @@ class Component extends DCLogic {
       const y = window.scrollY, vh = window.innerHeight;
       const nearEnd = y + vh > document.documentElement.scrollHeight - 260;
       const fab = y > vh * 0.6 && !nearEnd;
-      if (fab !== this.state.fab) this.setState({ fab });
+      const atTop = y < 24;
+      if (fab !== this.state.fab || atTop !== this.state.atTop) this.setState({ fab, atTop });
     };
     this.onScroll();
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -638,6 +660,7 @@ class Component extends DCLogic {
       menuLabel: s.menu ? 'Fechar menu' : 'Abrir menu', menuExpanded: s.menu ? 'true' : 'false',
       bar1: s.menu ? 'rotate(45deg)' : 'translateY(-4px)', bar2: s.menu ? 'rotate(-45deg)' : 'translateY(3px)',
       heroSplit: heroVariant === 'split', heroFull: heroVariant === 'fullbleed',
+      headerCls: s.atTop && !s.menu && (this.props.heroVariant ?? 'fullbleed') === 'fullbleed' ? 'is-top' : '',
       showFloat: (this.props.floatingWhatsApp ?? true) && !showBanner && s.consent !== null && s.fab && !s.menu,
       mapOn, mapOff: !mapOn, loadMap: () => this.setState({ mapOn: true }),
       mapSrc: 'https://www.google.com/maps?q=' + ea + '&z=15&output=embed',
