@@ -577,6 +577,14 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    // Ao carregar/recarregar, a página sempre abre no topo (sem restaurar a rolagem nem pular para #seção)
+    this.toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    this.toTop();
+    window.addEventListener('load', this.toTop, { once: true });
+    this.onPageShow = (e) => { if (e.persisted) this.toTop(); };
+    window.addEventListener('pageshow', this.onPageShow);
     this.checkCases();
     this.onResize = () => this.setState(s => {
       const mobile = window.innerWidth < 1080;
@@ -613,7 +621,7 @@ class Component extends DCLogic {
     clearInterval(this.timer);
     this.timer = setInterval(() => this.setState(s => ({ ti: (s.ti + 1) % 5 })), 7000);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
+  componentWillUnmount() { window.removeEventListener('pageshow', this.onPageShow); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
 
   loadTracking() {
     if (this.tracked) return; this.tracked = true;
