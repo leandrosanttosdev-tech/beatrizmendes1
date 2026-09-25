@@ -94,6 +94,20 @@ No arquivo [`index.html`](index.html), na tag `<script type="text/x-dc" data-dc-
 
 ---
 
+### Casos de antes e depois
+
+Os casos 1 e 2 já estão no site. Para exibir os casos 3, 4 e 5, coloque as fotos na pasta `assets/` com estes nomes (JPG, mesma proporção das fotos atuais):
+
+| Caso | Antes | Depois |
+| :--- | :--- | :--- |
+| Caso 3 | `case3-before.jpg` | `case3-after.jpg` |
+| Caso 4 | `case4-before.jpg` | `case4-after.jpg` |
+| Caso 5 | `case5-before.jpg` | `case5-after.jpg` |
+
+O botão de cada caso só aparece quando as duas fotos existem. A descrição de cada caso fica na lista `cases` do script em `index.html`.
+
+---
+
 ## 🔒 Segurança e Privacidade
 
 - **Zero Secrets Expostos:** O código não armazena credenciais, senhas ou tokens administrativos.
