@@ -545,7 +545,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       </div>
       <p style="margin:0">Este site pertence à Dra. Beatriz Mendes (CRO/SE 3730), responsável pelo tratamento dos dados, nos termos da Lei nº 13.709/2018 (LGPD).</p>
       <p style="margin:0"><strong>Dados coletados.</strong> O site não armazena formulários. Ao clicar em "WhatsApp", você é direcionado ao aplicativo e os dados que enviar (nome, mensagem, telefone) são usados apenas para agendamento e atendimento.</p>
-      <p style="margin:0"><strong>Cookies.</strong> Com o seu consentimento, usamos ferramentas de medição (Google Analytics e Meta Pixel) para entender visitas e cliques. O mapa do Google só é carregado quando você autoriza. Você pode recusar sem prejuízo ao uso do site.</p>
+      <p style="margin:0"><strong>Cookies.</strong> Com o seu consentimento, usamos ferramentas de medição (Google Analytics e Meta Pixel) para entender visitas e cliques. O mapa da clínica é do Google Maps e aparece automaticamente na página; o Google pode usar cookies próprios, conforme a política de privacidade dele. Você pode recusar sem prejuízo ao uso do site.</p>
       <p style="margin:0"><strong>Seus direitos.</strong> Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp da clínica.</p>
       <button onClick="{{ resetConsent }}" style="align-self:flex-start;padding:12px 18px;border-radius:999px;border:1px solid rgba(31,27,23,.2);background:transparent;color:#1F1B17;font-size:13px;font-weight:600;cursor:pointer">Alterar preferências de cookies</button>
     </div>
@@ -690,7 +690,7 @@ class Component extends DCLogic {
     const heroVariant = this.props.heroVariant ?? 'fullbleed';
     const addr = (this.props.address ?? 'Centro Médico Jardins, Clínica Dandelion, Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503, Jardins, Aracaju, SE, 49026-010').trim();
     const ea = encodeURIComponent(addr);
-    const mapOn = s.consent === 'accepted' || s.mapOn;
+    const mapOn = true; // mapa sempre visível (informado na política de privacidade)
     const showBanner = s.consent === 'pending';
 
     return {

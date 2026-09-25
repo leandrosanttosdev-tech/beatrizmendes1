@@ -13,7 +13,7 @@ Landing page institucional de alto padrão desenvolvida para a **Dra. Beatriz Me
 - **Integração Direta com WhatsApp:** Sanitização de números internacionais e geração automática de mensagens personalizadas baseadas no tratamento e horário de preferência.
 - **Conformidade com a LGPD (Lei 13.709/2018):**
   - Banner de consentimento de cookies (*opt-in*).
-  - Bloqueio prévio de carregamento do Google Maps e rastreadores (Google Analytics e Meta Pixel) antes da aceitação do visitante.
+  - Bloqueio prévio dos rastreadores (Google Analytics e Meta Pixel) antes da aceitação do visitante. O mapa do Google Maps é exibido sempre, e isso está informado na Política de Privacidade.
   - Modal com Política de Privacidade e opção de revogação de preferências a qualquer momento.
 - **Resiliência e Acessibilidade:** Bloco estruturado em `<noscript>` com contatos emergenciais caso o visitante navegue sem JavaScript ou haja instabilidade de rede.
 
