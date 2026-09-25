@@ -475,7 +475,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   <div style="display:flex;flex-direction:column;gap:24px">
     <div style="flex:1;min-height:340px;border-radius:28px;overflow:hidden;background:#E4DCD0;display:flex">
       <sc-if value="{{ mapOn }}" hint-placeholder-val="{{ false }}">
-        <iframe title="Mapa" src="{{ mapSrc }}" style="width:100%;min-height:340px;border:0;display:block;filter:grayscale(1) contrast(.95) sepia(.15)" loading="lazy"></iframe>
+        <iframe title="Mapa" src="{{ mapSrc }}" style="width:100%;min-height:340px;border:0;display:block" loading="lazy"></iframe>
       </sc-if>
       <sc-if value="{{ mapOff }}" hint-placeholder-val="{{ true }}">
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center">
