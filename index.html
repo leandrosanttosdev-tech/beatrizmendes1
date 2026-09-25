@@ -97,6 +97,11 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-contact-info .bm-span2{grid-column:1/-1}
 /* Antes e depois: sem min-height junto de aspect-ratio (no Safari isso força largura mínima e vaza da tela) */
 .bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
+/* Caso sem fotos ainda: quadro "em breve" no lugar do comparador */
+.bm-case-soon{position:relative;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 24px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#F3EDE4 0%,#E9E1D5 100%);border:1px solid rgba(31,27,23,.08)}
+.bm-case-soon-tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600}
+.bm-case-soon-title{font-family:'Cormorant',serif;font-size:clamp(28px,3.4vw,44px);line-height:1.1;color:#1F1B17}
+.bm-case-soon-sub{font-size:14px;color:#6B635A}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
 @media (max-width:999px){
@@ -285,6 +290,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       </sc-for>
     </div>
   </div>
+  <sc-if value="{{ caseReady }}" hint-placeholder-val="{{ true }}">
   <div ref="{{ sliderRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" class="bm-compare" style="position:relative;border-radius:24px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y">
     <img src="{{ afterImg }}" alt="Depois" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <div style="position:absolute;inset:0;clip-path:inset(0 {{ clipRight }} 0 0)"><img src="{{ beforeImg }}" alt="Antes" style="width:100%;height:100%;object-fit:cover"></div>
@@ -294,8 +300,16 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       <div style="position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:999px;background:#FFFDF9;box-shadow:0 8px 24px rgba(31,27,23,.25);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#1F1B17">‹ ›</div>
     </div>
   </div>
+  </sc-if>
+  <sc-if value="{{ caseSoon }}" hint-placeholder-val="{{ false }}">
+  <div class="bm-compare bm-case-soon">
+    <span class="bm-case-soon-tag">Antes e depois</span>
+    <span class="bm-case-soon-title">{{ caseNote }}</span>
+    <span class="bm-case-soon-sub">Fotos deste caso em breve</span>
+  </div>
+  </sc-if>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#6B635A">
-    <span>Arraste para comparar · {{ caseNote }}</span>
+    <span>{{ caseHint }}</span>
     <span>Resultados variam de acordo com cada paciente.</span>
   </div>
 </section>
@@ -690,7 +704,9 @@ class Component extends DCLogic {
       waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
       treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, cls: i === s.t ? 'is-active' : '', selected: i === s.t ? 'true' : 'false', select: () => this.setState({ t: i }) })),
       current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
-      cases: cases.map((c, i) => ({ i, label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })).filter(c => s.caseOk[c.i]),
+      cases: cases.map((c, i) => ({ i, label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
+      caseReady: s.caseOk[s.caseIdx], caseSoon: !s.caseOk[s.caseIdx],
+      caseHint: s.caseOk[s.caseIdx] ? `Arraste para comparar · ${cases[s.caseIdx].note}` : cases[s.caseIdx].note,
       caseNote: cases[s.caseIdx].note,
       beforeImg: cases[s.caseIdx].before, afterImg: cases[s.caseIdx].after,
       sliderRef: this.sliderRef, posPct: s.pos + '%', clipRight: (100 - s.pos) + '%',
