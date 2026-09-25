@@ -62,6 +62,8 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 /* Contato */
 .bm-contact-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .bm-contact-info .bm-span2{grid-column:1/-1}
+/* Antes e depois: sem min-height junto de aspect-ratio (no Safari isso força largura mínima e vaza da tela) */
+.bm-compare{width:100%;min-width:0;max-width:100%;aspect-ratio:2/1}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
 .bm-foot-link{display:inline-block;padding:10px 0}
 @media (max-width:999px){
@@ -87,6 +89,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   .bm-treat-list{margin:0 -20px;padding:0 20px 6px;scroll-padding-inline:20px}
   .bm-map-btns>a{flex-basis:100%!important}
   .bm-treat-stats{grid-template-columns:minmax(0,1fr)}
+  .bm-compare{aspect-ratio:4/3;border-radius:18px!important}
   .bm-treat-cta{align-self:stretch!important;justify-content:center}
   .bm-gallery{grid-template-columns:minmax(0,1fr)}
   .bm-comfort{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -243,7 +246,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       </sc-for>
     </div>
   </div>
-  <div ref="{{ sliderRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" style="position:relative;aspect-ratio:16/8;min-height:280px;border-radius:24px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y">
+  <div ref="{{ sliderRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" class="bm-compare" style="position:relative;border-radius:24px;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y">
     <img src="{{ afterImg }}" alt="Depois" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <div style="position:absolute;inset:0;clip-path:inset(0 {{ clipRight }} 0 0)"><img src="{{ beforeImg }}" alt="Antes" style="width:100%;height:100%;object-fit:cover"></div>
     <span style="position:absolute;top:20px;left:20px;padding:7px 14px;border-radius:999px;background:rgba(31,27,23,.82);color:#F7F4EF;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Antes</span>
