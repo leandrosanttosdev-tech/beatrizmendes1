@@ -74,11 +74,20 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 @media (min-width:1000px),(min-width:700px) and (orientation:landscape){
   .bm-hero-full{align-items:center}
   .bm-hero-img{width:105%;max-width:none;object-position:center 19%}
-  .bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 18%),linear-gradient(90deg,rgba(20,17,14,.78) 0%,rgba(20,17,14,.5) 26%,rgba(20,17,14,.14) 42%,rgba(20,17,14,0) 54%)}
+  .bm-hero-shade{background:linear-gradient(180deg,rgba(20,17,14,.45) 0%,rgba(20,17,14,0) 18%),linear-gradient(90deg,rgba(20,17,14,.84) 0%,rgba(20,17,14,.6) 26%,rgba(20,17,14,.2) 42%,rgba(20,17,14,0) 56%)}
   .bm-hero-inner{max-width:none;padding:112px 28px 72px clamp(28px,6vw,140px)}
   .bm-hero-text{max-width:min(520px,calc(37vw - clamp(28px,6vw,140px)))}
   .bm-hero-h1{font-size:clamp(42px,4.3vw,64px)}
+  /* Botões lado a lado no desktop (antes quebravam um embaixo do outro) */
+  .bm-hero-ctas{gap:10px}
+  .bm-hero-ctas .bm-btn{padding:16px 22px;font-size:14px}
 }
+.bm-btn{white-space:nowrap}
+/* Entrada suave ao rolar; só é ativada pelo script (sem JS, tudo aparece normalmente) */
+.bm-rv-on .bm-rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.bm-rv-on .bm-rv.is-in{opacity:1;transform:none}
+.bm-foot-link{display:inline-flex!important;align-items:center;gap:8px}
+.bm-foot-link:hover{color:#8C6A43!important}
 /* Tratamentos */
 .bm-treat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .bm-treat-list{display:flex;flex-direction:column;min-width:0}
@@ -104,7 +113,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 .bm-case-soon-sub{font-size:14px;color:#6B635A}
 .bm-case-hint:empty,.bm-case-hint:has(> .sc-interp:empty){display:none}
 .bm-dot{padding:9px 3px;background:none;border:none;cursor:pointer}
-.bm-foot-link{display:inline-block;padding:10px 0}
+.bm-foot-link{padding:10px 0}
 @media (max-width:999px){
   .bm-treat-grid{grid-template-columns:minmax(0,1fr)}
   .bm-treat-list{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:0 28px 6px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
@@ -139,7 +148,8 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   .bm-portrait{aspect-ratio:1/1.05!important}
   .bm-contact-info{grid-template-columns:minmax(0,1fr)}
   .bm-testi-quote{font-size:26px!important;min-height:0!important}
-  .bm-float{right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:13px 18px 13px 15px!important}
+  .bm-float{right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:12px 18px 12px 14px!important}
+  .bm-head-center{text-align:left!important;align-items:flex-start!important}
 }
 @media (max-width:600px) and (max-height:740px){.bm-hero-lead{display:none}}
 @media (max-width:360px){.bm-hero-eyebrow{letter-spacing:.2em;gap:10px}.bm-hero-eyebrow span{width:22px}}
@@ -207,7 +217,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   <div style="position:relative">
     <div style="aspect-ratio:4/5;border-radius:220px 220px 20px 20px;overflow:hidden;background:repeating-linear-gradient(135deg,#ECE6DD 0 10px,#E4DCD0 10px 20px);display:flex;align-items:center;justify-content:center;font:500 11px/1.5 'JetBrains Mono',ui-monospace,monospace;color:#8A8076;letter-spacing:.06em;text-align:center;padding:20px">RETRATO DA DRA. BEATRIZ<br>foto vertical, luz natural</div>
     <div style="position:absolute;left:-18px;bottom:40px;background:#FFFDF9;border-radius:18px;padding:18px 22px;box-shadow:0 20px 50px -20px rgba(31,27,23,.35);display:flex;flex-direction:column;gap:6px;max-width:240px">
-      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8C6A43;font-weight:700">Atendimento exclusivo</span>
+      <span style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Atendimento exclusivo</span>
       <span style="font-family:'Cormorant',serif;font-size:22px;line-height:1.15">Uma paciente por vez, com hora marcada.</span>
     </div>
   </div>
@@ -248,7 +258,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       <div class="bm-treat-list" role="tablist" aria-label="Tratamentos">
         <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="7">
           <button class="bm-treat-btn {{ t.cls }}" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}" style="display:flex;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;border-bottom:1px solid rgba(247,244,239,.12);color:{{ t.color }};text-align:left;cursor:pointer;transition:color .2s,padding .25s;padding-left:{{ t.indent }}">
-            <span style="font:500 11px 'JetBrains Mono',monospace;color:#8A8076;width:24px">{{ t.num }}</span>
+            <span style="font:500 11px 'JetBrains Mono',monospace;color:#A39A8F;width:24px">{{ t.num }}</span>
             <span style="flex:1;font-family:'Cormorant',serif;font-size:clamp(22px,2.2vw,28px);line-height:1.15">{{ t.name }}</span>
             <span style="font-size:18px;opacity:{{ t.arrow }};transition:opacity .2s;color:#D9BF97">→</span>
           </button>
@@ -268,9 +278,9 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
           <h3 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.05">{{ current.name }}</h3>
           <p style="margin:0;color:#CFC6BA;line-height:1.75;font-size:15px;text-wrap:pretty">{{ current.desc }}</p>
           <div class="bm-treat-stats" style="gap:1px;background:rgba(247,244,239,.1);border-radius:14px;overflow:hidden">
-            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Sessões</span><span style="font-size:15px">{{ current.sessions }}</span></div>
-            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Duração</span><span style="font-size:15px">{{ current.duration }}</span></div>
-            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A8076">Indicado para</span><span style="font-size:15px">{{ current.for }}</span></div>
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A39A8F">Sessões</span><span style="font-size:15px">{{ current.sessions }}</span></div>
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A39A8F">Duração</span><span style="font-size:15px">{{ current.duration }}</span></div>
+            <div style="background:#2A251F;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A39A8F">Indicado para</span><span style="font-size:15px">{{ current.for }}</span></div>
           </div>
           <a class="bm-treat-cta" href="{{ current.wa }}" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;text-align:center;transition:background .2s;background:#F7F4EF;color:#1F1B17;border-radius:999px;font-size:14px;font-weight:600" style-hover="background:#D9BF97;color:#1F1B17">Quero saber sobre este tratamento →</a>
         </div>
@@ -298,7 +308,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
     <span style="position:absolute;top:20px;left:20px;padding:7px 14px;border-radius:999px;background:rgba(31,27,23,.82);color:#F7F4EF;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Antes</span>
     <span style="position:absolute;top:20px;right:20px;padding:7px 14px;border-radius:999px;background:#FFFDF9;color:#1F1B17;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Depois</span>
     <div style="position:absolute;top:0;bottom:0;left:{{ posPct }};width:2px;margin-left:-1px;background:#FFFDF9;pointer-events:none">
-      <div style="position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:999px;background:#FFFDF9;box-shadow:0 8px 24px rgba(31,27,23,.25);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#1F1B17">‹ ›</div>
+      <div style="position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:999px;background:#FFFDF9;box-shadow:0 8px 24px rgba(31,27,23,.25);display:flex;align-items:center;justify-content:center;color:#1F1B17"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
     </div>
   </div>
   </sc-if>
@@ -309,7 +319,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
     <span class="bm-case-soon-sub">Fotos deste caso em breve</span>
   </div>
   </sc-if>
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#6B635A">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#6B635A">
     <span class="bm-case-hint">{{ caseHint }}</span>
     <span>Resultados variam de acordo com cada paciente.</span>
   </div>
@@ -338,12 +348,10 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
 </section>
 
 <section id="clinica" class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px;display:flex;flex-direction:column;gap:48px;scroll-margin-top:70px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
-    <div style="display:flex;flex-direction:column;gap:18px;max-width:640px">
-      <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Estrutura</span>
-      <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;text-wrap:balance">Um espaço pensado para você relaxar.</h2>
-    </div>
-    <p style="margin:0;max-width:380px;color:#5A534B;line-height:1.7;font-size:15px">Ambiente silencioso, protocolos rigorosos de biossegurança e equipamentos atualizados para clareamento com conforto.</p>
+  <div class="bm-head-center" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;max-width:720px;margin:0 auto">
+    <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Estrutura</span>
+    <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;text-wrap:balance">Um espaço pensado para você relaxar.</h2>
+    <p style="margin:0;max-width:520px;color:#5A534B;line-height:1.7;font-size:15px;text-wrap:pretty">Ambiente silencioso, protocolos rigorosos de biossegurança e equipamentos atualizados para clareamento com conforto.</p>
   </div>
   <div class="bm-gallery">
     <div class="bm-space">
@@ -379,7 +387,7 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       </div>
     </div>
     <div class="bm-comfort">
-      <span style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#D9BF97;font-weight:700">Conforto</span>
+      <span style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#D9BF97;font-weight:700">Conforto</span>
       <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Controle de sensibilidade em todas as etapas</span>
       <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Estacionamento conveniado</span>
       <span style="font-size:14px;line-height:1.5;color:#E6DFD4;padding-left:14px;border-left:1px solid rgba(217,191,151,.35)">Wi-Fi, café e ambiente climatizado</span>
@@ -410,13 +418,13 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
   <div style="display:flex;flex-direction:column;gap:18px">
     <span style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6A43;font-weight:600">Convênios e pagamento</span>
     <h2 style="margin:0;font-family:'Cormorant',serif;font-weight:400;font-size:clamp(34px,3.8vw,50px);line-height:1.05;text-wrap:balance">Atendimento particular, com reembolso facilitado.</h2>
-    <p style="margin:0;color:#5A534B;line-height:1.7;font-size:15px">Emitimos toda a documentação para você solicitar reembolso ao seu plano. Parcelamento no cartão e Pix.</p>
+    <p style="margin:0;color:#5A534B;line-height:1.7;font-size:15px">Emitimos toda a documentação para você solicitar reembolso aos planos abaixo. Parcelamento no cartão e Pix.</p>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:8px">
-    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Bradesco Saúde (reembolso)</span>
-    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">SulAmérica Odonto (reembolso)</span>
-    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Porto Seguro Odonto (reembolso)</span>
-    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Unimed Odonto (reembolso)</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Bradesco Saúde</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">SulAmérica Odonto</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Porto Seguro Odonto</span>
+    <span style="padding:14px 20px;border:1px solid rgba(31,27,23,.14);border-radius:999px;font-size:14px;font-weight:500;background:#FFFDF9">Unimed Odonto</span>
     <span style="padding:14px 20px;border-radius:999px;font-size:14px;font-weight:600;background:#1F1B17;color:#F7F4EF">Até 10x no cartão</span>
     <span style="padding:14px 20px;border-radius:999px;font-size:14px;font-weight:600;background:#1F1B17;color:#F7F4EF">Pix</span>
   </div>
@@ -490,9 +498,9 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       <a href="{{ wazeDir }}" target="_blank" rel="noopener" style="flex:1;min-width:160px;display:flex;justify-content:center;padding:15px 20px;border-radius:999px;border:1px solid rgba(31,27,23,.2);color:#1F1B17;font-size:14px;font-weight:600" style-hover="border-color:#1F1B17;color:#1F1B17">Abrir no Waze</a>
     </div>
     <div class="bm-contact-info" style="padding:4px 4px 0">
-      <div class="bm-span2" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Endereço</span><span style="font-size:15px;line-height:1.6">Centro Médico Jardins, Clínica Dandelion<br>Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503<br>Jardins, Aracaju/SE, 49026-010</span></div>
-      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Telefone</span><a href="tel:+5579991125858" style="font-size:15px;line-height:1.6;align-self:flex-start">(79) 99112-5858</a></div>
-      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8C6A43;font-weight:700">Horários</span><span style="font-size:15px;line-height:1.6">Segunda a sexta · 09:00–18:00 (com hora marcada)<br>Sábado e domingo · fechado</span></div>
+      <div class="bm-span2" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C6A43;font-weight:700">Endereço</span><span style="font-size:15px;line-height:1.6">Centro Médico Jardins, Clínica Dandelion<br>Av. Ministro Geraldo Barreto Sobral, 3131 — sala 503<br>Jardins, Aracaju/SE, 49026-010</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C6A43;font-weight:700">Telefone</span><a href="tel:+5579991125858" style="font-size:15px;line-height:1.6;align-self:flex-start">(79) 99112-5858</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C6A43;font-weight:700">Horários</span><span style="font-size:15px;line-height:1.6">Segunda a sexta · 09:00–18:00 (com hora marcada)<br>Sábado e domingo · fechado</span></div>
     </div>
   </div>
 </section>
@@ -507,22 +515,22 @@ input:focus-visible{border-color:#D9BF97!important;box-shadow:0 0 0 3px rgba(217
       <span>Seg a sex · 09:00–18:00 (com hora marcada) · Sáb e dom fechado</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;column-gap:22px">
-      <sc-if value="{{ instagramOn }}" hint-placeholder-val="{{ false }}"><a href="{{ instagramUrl }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A">Instagram</a></sc-if>
-      <a href="{{ waGeneric }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A">WhatsApp</a>
+      <sc-if value="{{ instagramOn }}" hint-placeholder-val="{{ false }}"><a href="{{ instagramUrl }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a></sc-if>
+      <a href="{{ waGeneric }}" target="_blank" rel="noopener" class="bm-foot-link" style="color:#6B635A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg>WhatsApp</a>
       <button class="bm-foot-link" onClick="{{ openPrivacy }}" style="background:none;border:none;padding:10px 0;color:#6B635A;font-size:13px;cursor:pointer;text-decoration:underline">Política de privacidade</button>
     </div>
   </div>
   <div class="bm-wrap" style="max-width:1240px;margin:0 auto;padding:0 28px">
-    <div style="border-top:1px solid rgba(31,27,23,.07);padding:14px 0 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:11.5px;color:#9A9086;letter-spacing:.02em">
+    <div style="border-top:1px solid rgba(31,27,23,.07);padding:14px 0 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;font-size:12.5px;color:#8A8076;letter-spacing:.02em">
       <span>© {{ year }} Dra. Beatriz Mendes · Todos os direitos reservados</span>
-      <a href="https://www.instagram.com/leandrooo_santtos/" target="_blank" rel="noopener" aria-label="Site desenvolvido por @leandrooo_santtos (Instagram)" style="display:inline-block;padding:8px 0;color:#9A9086;transition:color .2s" style-hover="color:#8C6A43">Site por @leandrooo_santtos</a>
+      <a href="https://www.instagram.com/leandrooo_santtos/" target="_blank" rel="noopener" aria-label="Site desenvolvido por @leandrooo_santtos (Instagram)" style="display:inline-block;padding:8px 0;color:#8A8076;transition:color .2s" style-hover="color:#8C6A43">Site por @leandrooo_santtos</a>
     </div>
   </div>
 </footer>
 
 <sc-if value="{{ showFloat }}" hint-placeholder-val="{{ false }}">
   <a href="{{ waGeneric }}" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp" class="bm-float" style="position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;background:#1F1B17;color:#F7F4EF;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px -10px rgba(31,27,23,.5);animation:waPulse 2.6s infinite" style-hover="background:#8C6A43;color:#F7F4EF">
-    <span style="width:10px;height:10px;border-radius:999px;background:#6FCF97"></span>Fale conosco
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#6FCF97" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Fale conosco
   </a>
 </sc-if>
 
@@ -586,6 +594,7 @@ class Component extends DCLogic {
     this.onPageShow = (e) => { if (e.persisted) this.toTop(); };
     window.addEventListener('pageshow', this.onPageShow);
     this.checkCases();
+    this.setupReveal();
     this.onResize = () => this.setState(s => {
       const mobile = window.innerWidth < 1080;
       return { mobile, menu: mobile ? s.menu : false };
@@ -617,11 +626,30 @@ class Component extends DCLogic {
     document.addEventListener('click', this.onClick);
   }
   
+  // Entrada suave dos blocos ao rolar. Só marca o que está abaixo da primeira tela,
+  // e nunca elementos que montam/desmontam (ex.: comparador), para nada ficar invisível.
+  setupReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = Array.from(document.querySelectorAll('main section h2, .bm-treat-grid, .bm-portrait, .bm-space, .bm-comfort, #faq .bm-wrap > div:last-child, #contato > div'))
+      .filter(el => el.getBoundingClientRect().top > window.innerHeight);
+    if (!els.length) return;
+    this.revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); this.revealObs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el, i) => {
+      el.classList.add('bm-rv');
+      if (el.classList.contains('bm-space')) el.style.transitionDelay = (i % 4) * 90 + 'ms';
+      this.revealObs.observe(el);
+    });
+    document.documentElement.classList.add('bm-rv-on');
+  }
+
   resetTimer() {
     clearInterval(this.timer);
     this.timer = setInterval(() => this.setState(s => ({ ti: (s.ti + 1) % 5 })), 7000);
   }
-  componentWillUnmount() { window.removeEventListener('pageshow', this.onPageShow); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
+  componentWillUnmount() { this.revealObs?.disconnect();window.removeEventListener('pageshow', this.onPageShow); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onClick); clearInterval(this.timer); }
 
   loadTracking() {
     if (this.tracked) return; this.tracked = true;
@@ -668,11 +696,11 @@ class Component extends DCLogic {
     const cur = T[s.t];
     const cases = this.cases;
     const testis = [
-      { quote: 'Atendimento super humanizado!! Tinha medo de dentista até ser atendida por ela, além de sanar todas as minhas dúvidas deixou o meu sorriso muito mais bonito.', name: 'Gabriella Teixeira', treat: 'Paciente' },
-      { quote: 'Excelente atendimento, estava muito triste com a cor dos meus dentes. Mas depois do tratamento fiquei muito feliz. Não paro de sorrir!', name: 'Stephanny Araújo', treat: 'Paciente' },
-      { quote: 'Recomendo demais fazer o clareamento e facetas com a Dra Beatriz! A dra é pontual e competente. Meus dentes ficaram do jeito que sempre sonhei.', name: 'Gabriela Macedo Oliveira', treat: 'Paciente' },
-      { quote: 'Atendimento maravilhoso, super atenciosa, cuidadosa e profissional excelente! Amei muito o resultado, voltarei SEMPRE.', name: 'Leonardo Nunes', treat: 'Paciente' },
-      { quote: 'Profissional excelente. Muito atenciosa, meu procedimento ficou ótimo. Recomendo a todos.', name: 'Ezequiel Barbosa', treat: 'Paciente' }
+      { quote: 'Atendimento super humanizado!! Tinha medo de dentista até ser atendida por ela, além de sanar todas as minhas dúvidas deixou o meu sorriso muito mais bonito.', name: 'Gabriella Teixeira', treat: 'Avaliação no Google' },
+      { quote: 'Excelente atendimento, estava muito triste com a cor dos meus dentes. Mas depois do tratamento fiquei muito feliz. Não paro de sorrir!', name: 'Stephanny Araújo', treat: 'Avaliação no Google' },
+      { quote: 'Recomendo demais fazer o clareamento e facetas com a Dra Beatriz! A dra é pontual e competente. Meus dentes ficaram do jeito que sempre sonhei.', name: 'Gabriela Macedo Oliveira', treat: 'Avaliação no Google' },
+      { quote: 'Atendimento maravilhoso, super atenciosa, cuidadosa e profissional excelente! Amei muito o resultado, voltarei SEMPRE.', name: 'Leonardo Nunes', treat: 'Avaliação no Google' },
+      { quote: 'Profissional excelente. Muito atenciosa, meu procedimento ficou ótimo. Recomendo a todos.', name: 'Ezequiel Barbosa', treat: 'Avaliação no Google' }
     ];
     const F = [
       { q: 'O clareamento deixa os dentes sensíveis?', a: 'Pode haver sensibilidade leve e passageira. Usamos dessensibilizantes antes e depois de cada sessão e ajustamos o protocolo ao seu caso para minimizar qualquer desconforto.' },
@@ -711,7 +739,7 @@ class Component extends DCLogic {
       openPrivacy: () => this.setState({ privacy: true }), closePrivacy: () => this.setState({ privacy: false }), stop: (e) => e.stopPropagation(),
       acceptCookies: () => this.setConsent('accepted'), rejectCookies: () => this.setConsent('rejected'), resetConsent: () => this.setConsent(null),
       waGeneric: this.wa('Olá, Dra. Beatriz! Gostaria de agendar uma avaliação.'),
-      treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#8A8076', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, cls: i === s.t ? 'is-active' : '', selected: i === s.t ? 'true' : 'false', select: () => this.setState({ t: i }) })),
+      treatments: T.map((x, i) => ({ name: x.name, num: String(i + 1).padStart(2, '0'), color: i === s.t ? '#F7F4EF' : '#A39A8F', indent: i === s.t ? '14px' : '4px', arrow: i === s.t ? 1 : 0, cls: i === s.t ? 'is-active' : '', selected: i === s.t ? 'true' : 'false', select: () => this.setState({ t: i }) })),
       current: { ...cur, wa: this.wa(`Olá, Dra. Beatriz! Gostaria de saber mais sobre: ${cur.name}.`) },
       cases: cases.map((c, i) => ({ i, label: c.label, ...(i === s.caseIdx ? { bg: '#1F1B17', color: '#F7F4EF', border: '#1F1B17' } : { bg: 'transparent', color: '#1F1B17', border: 'rgba(31,27,23,.2)' }), select: () => this.setState({ caseIdx: i, pos: 50 }) })),
       caseReady: s.caseOk[s.caseIdx], caseSoon: !s.caseOk[s.caseIdx],
