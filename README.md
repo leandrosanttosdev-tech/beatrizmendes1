@@ -2,6 +2,10 @@
 
 Landing page institucional de alto padrão desenvolvida para a **Dra. Beatriz Mendes (CRO/SE 3730)**, especialista em odontologia estética, clareamento dental e restaurações estéticas em Aracaju/SE.
 
+🔗 **Site no ar:** [beatrizmendes1.vercel.app](https://beatrizmendes1.vercel.app)
+
+**Tecnologias:** HTML5 · CSS3 · JavaScript (sem frameworks e sem etapa de build) · hospedagem na Vercel
+
 ---
 
 ## 🌟 Funcionalidades e Diferenciais
@@ -22,7 +26,7 @@ Landing page institucional de alto padrão desenvolvida para a **Dra. Beatriz Me
 ## 📁 Estrutura de Arquivos
 
 ```text
-dentistabeatrizmendes/
+beatrizmendes1/
 ├── assets/                  # Imagens e fotografias em alta resolução
 │   ├── hero.jpg             # Foto de capa principal
 │   ├── portrait-sobre.jpg   # Retrato profissional da Dra. Beatriz
@@ -30,7 +34,7 @@ dentistabeatrizmendes/
 │   ├── case1-after.jpg      # Foto do Caso 1 (Depois)
 │   ├── case2-before.jpg     # Foto do Caso 2 (Antes)
 │   └── case2-after.jpg      # Foto do Caso 2 (Depois)
-├── index.html               # Ponto de entrada padrão de produção (GitHub Pages)
+├── index.html               # Página principal publicada em produção
 ├── Beatriz Mendes Odontologia.dc.html # Cópia de trabalho original
 ├── support.js               # Runtime leve de componentes reativos
 ├── image-slot.js            # Módulo de suporte a assets
@@ -65,17 +69,9 @@ Acesse `http://localhost:8080` no navegador.
 
 ---
 
-## 🌐 Publicação no GitHub Pages (Guia Passo a Passo)
+## 🌐 Publicação
 
-1. Crie um novo repositório no GitHub (exemplo: `beatrizmendes1`).
-2. Faça o upload dos arquivos da pasta do projeto (ou via `git push`).
-3. No repositório no GitHub, clique na aba **Settings** (Configurações).
-4. No menu lateral esquerdo, clique em **Pages**.
-5. Na seção **Build and deployment**:
-   - **Source:** selecione `Deploy from a branch`.
-   - **Branch:** selecione `main` (ou `master`) e a pasta `/(root)`.
-   - Clique em **Save**.
-6. Em cerca de 1 a 2 minutos, o GitHub disponibilizará o link público do site (ex: `https://leandrosanttosdev-tech.github.io/beatrizmendes1/`).
+O site é hospedado na **Vercel**, conectada a este repositório. Cada `git push` na branch `main` publica automaticamente a nova versão em [beatrizmendes1.vercel.app](https://beatrizmendes1.vercel.app), sem etapa de build.
 
 ---
 
