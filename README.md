@@ -35,11 +35,10 @@ beatrizmendes1/
 │   ├── case2-before.jpg     # Foto do Caso 2 (Antes)
 │   └── case2-after.jpg      # Foto do Caso 2 (Depois)
 ├── index.html               # Página principal publicada em produção
-├── Beatriz Mendes Odontologia.dc.html # Cópia de trabalho original
 ├── support.js               # Runtime leve de componentes reativos
 ├── image-slot.js            # Módulo de suporte a assets
 ├── .gitignore               # Exclusões de arquivos de sistema e temporários
-├── .nojekyll                # Desativação do processador Jekyll no GitHub Pages
+├── LICENSE                  # Direitos autorais (todos os direitos reservados)
 └── README.md                # Documentação técnica do projeto
 ```
 
@@ -125,4 +124,4 @@ Aracaju / SE
 
 Projeto desenvolvido por **Leandro Santos** · [@leandrooo_santtos](https://www.instagram.com/leandrooo_santtos/) · [GitHub](https://github.com/leandrosanttosdev-tech)
 
-© Dra. Beatriz Mendes. Todos os direitos reservados. O conteúdo, as fotografias e a marca pertencem à profissional e não podem ser reutilizados sem autorização.
+© Dra. Beatriz Mendes. Todos os direitos reservados. O conteúdo, as fotografias e a marca pertencem à profissional e não podem ser reutilizados sem autorização. Veja [LICENSE](LICENSE).

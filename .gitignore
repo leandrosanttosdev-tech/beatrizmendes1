@@ -30,3 +30,7 @@ tmp/
 
 # Configurações locais do Claude Code
 .claude/
+
+# Cópias de trabalho locais
+*.dc.html
+.nojekyll
