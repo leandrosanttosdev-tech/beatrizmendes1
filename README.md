@@ -67,7 +67,7 @@ Acesse `http://localhost:8080` no navegador.
 
 ## 🌐 Publicação no GitHub Pages (Guia Passo a Passo)
 
-1. Crie um novo repositório no seu GitHub (exemplo: `dentistabeatrizmendes`).
+1. Crie um novo repositório no GitHub (exemplo: `beatrizmendes1`).
 2. Faça o upload dos arquivos da pasta do projeto (ou via `git push`).
 3. No repositório no GitHub, clique na aba **Settings** (Configurações).
 4. No menu lateral esquerdo, clique em **Pages**.
@@ -75,7 +75,7 @@ Acesse `http://localhost:8080` no navegador.
    - **Source:** selecione `Deploy from a branch`.
    - **Branch:** selecione `main` (ou `master`) e a pasta `/(root)`.
    - Clique em **Save**.
-6. Em cerca de 1 a 2 minutos, o GitHub disponibilizará o link público do site (ex: `https://seu-usuario.github.io/dentistabeatrizmendes/`).
+6. Em cerca de 1 a 2 minutos, o GitHub disponibilizará o link público do site (ex: `https://leandrosanttosdev-tech.github.io/beatrizmendes1/`).
 
 ---
 
@@ -122,3 +122,11 @@ O botão de cada caso só aparece quando as duas fotos existem. A descrição de
 Cirurgiã-Dentista · CRO/SE 3730  
 Especialista em Dentística e Estética do Sorriso  
 Aracaju / SE
+
+---
+
+## 💻 Desenvolvimento
+
+Projeto desenvolvido por **Leandro Santos** · [@leandrooo_santtos](https://www.instagram.com/leandrooo_santtos/) · [GitHub](https://github.com/leandrosanttosdev-tech)
+
+© Dra. Beatriz Mendes. Todos os direitos reservados. O conteúdo, as fotografias e a marca pertencem à profissional e não podem ser reutilizados sem autorização.
