@@ -2,9 +2,7 @@
 
 Landing page institucional de alto padrão desenvolvida para a **Dra. Beatriz Mendes (CRO/SE 3730)**, especialista em odontologia estética, clareamento dental e restaurações estéticas em Aracaju/SE.
 
-🔗 **Site no ar:** [beatrizmendes1.vercel.app](https://beatrizmendes1.vercel.app)
-
-**Tecnologias:** HTML5 · CSS3 · JavaScript (sem frameworks e sem etapa de build) · hospedagem na Vercel
+**Tecnologias:** HTML5 · CSS3 · JavaScript (sem frameworks e sem etapa de build)
 
 ---
 
@@ -34,7 +32,7 @@ beatrizmendes1/
 │   ├── case1-after.jpg      # Foto do Caso 1 (Depois)
 │   ├── case2-before.jpg     # Foto do Caso 2 (Antes)
 │   └── case2-after.jpg      # Foto do Caso 2 (Depois)
-├── index.html               # Página principal publicada em produção
+├── index.html               # Página principal do site
 ├── support.js               # Runtime leve de componentes reativos
 ├── image-slot.js            # Módulo de suporte a assets
 ├── .gitignore               # Exclusões de arquivos de sistema e temporários
@@ -65,12 +63,6 @@ Ou:
 npx --yes http-server -p 8080
 ```
 Acesse `http://localhost:8080` no navegador.
-
----
-
-## 🌐 Publicação
-
-O site é hospedado na **Vercel**, conectada a este repositório. Cada `git push` na branch `main` publica automaticamente a nova versão em [beatrizmendes1.vercel.app](https://beatrizmendes1.vercel.app), sem etapa de build.
 
 ---
 
